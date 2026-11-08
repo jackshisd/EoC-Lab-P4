@@ -1,0 +1,21 @@
+# Defaults applied when sdkconfig is first generated.
+# If you change one of these later, delete sdkconfig and rebuild (or use menuconfig).
+
+# Flash: the boot log shows a 32 MB chip
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# PSRAM (32 MB at 200 MHz, as in the example's boot log)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# 1 ms scheduler tick, so vTaskDelay and timeouts have millisecond resolution
+CONFIG_FREERTOS_HZ=1000
+
+# Roomier main task stack
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# TODO when the camera component is added: copy the camera / video / SD lines from the
+# esp_video sd_card example's sdkconfig.defaults (OV5647, ISP pipeline controller,
+# H.264, virtual filesystem count, SD 4-bit at 40 MHz).
