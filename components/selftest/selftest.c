@@ -2,6 +2,7 @@
 // sequence. Built when CONFIG_EOC_SELFTEST is set.
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
@@ -916,7 +917,7 @@ static void writer_check(void)
 // ---------------------------------------------------------------------------
 // video_capture: the real camera and encoder through the real buffers, writer and SD card
 // ---------------------------------------------------------------------------
-#define VIDEO_TEST_FPS 30                       // the sensor mode set in menuconfig (OV5647 1080p30)
+#define VIDEO_TEST_FPS 45                       // the sensor mode set in menuconfig (OV5647 1080p45)
 
 static int nal_at(const uint8_t *d, size_t len, int type)
 {
@@ -974,11 +975,18 @@ static bool read_video_times(const char *path, vtimes_t *vt)
     char line[160];
     long long prev = 0;
     while (fgets(line, sizeof(line), f)) {
-        unsigned fr;
-        long long ts;
-        unsigned long long off;
-        int key;
-        if (strncmp(line, "V ", 2) != 0 || sscanf(line, "V %u %lld %llu %d", &fr, &ts, &off, &key) != 4) {
+        // Parsed by hand: the C library's scanf may be built without long long (%lld) support
+        if (strncmp(line, "V ", 2) != 0) {
+            continue;
+        }
+        char *p = line + 2, *end;
+        strtoul(p, &end, 10);                        // frame number
+        if (end == p) {
+            continue;
+        }
+        p = end;
+        long long ts = strtoll(p, &end, 10);         // session time
+        if (end == p) {
             continue;
         }
         if (vt->n == 0) {

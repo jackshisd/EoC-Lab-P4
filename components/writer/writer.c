@@ -140,14 +140,19 @@ static bool stage_append(wfile_t *w, const void *data, size_t len)
 
 static void time_printf(const char *fmt, ...)
 {
-    char line[112];
+    char line[160];
     va_list ap;
     va_start(ap, fmt);
     int n = vsnprintf(line, sizeof(line), fmt, ap);
     va_end(ap);
-    if (n > 0) {
-        stage_append(&s_time, line, (size_t)((n < (int)sizeof(line)) ? n : (int)sizeof(line) - 1));
+    if (n <= 0) {
+        return;
     }
+    if (n >= (int)sizeof(line)) {               // too long: cut it, but keep the line ending
+        n = (int)sizeof(line) - 1;
+        line[n - 1] = '\n';
+    }
+    stage_append(&s_time, line, (size_t)n);
 }
 
 static void write_silence(wfile_t *w, uint32_t bytes)
