@@ -8,7 +8,8 @@
 // status snapshot. Nothing else changes state.
 //
 // States
-//   BOOT       peripherals starting. Input is ignored until EVT_BOOT_DONE.
+//   BOOT       peripherals starting ("warming up"). Button and command events are held, up to 4,
+//              and applied in order once EVT_BOOT_DONE arrives. Faults and USB events act at once.
 //   IDLE       not recording. The card belongs to the firmware, or to a USB host (usb_host).
 //   STARTING   opening files, starting capture (inside the start hook).
 //   RECORDING  capturing. "paused" is a flag inside RECORDING: capture keeps running but all

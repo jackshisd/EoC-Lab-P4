@@ -27,6 +27,8 @@
 #define LOGGER_RING_LINES  64     // lines held in RAM
 
 // Called from the logger task for each line (no newline). It must not call the logger.
+// It is also called with line == NULL when the buffer has just been emptied, and at least every
+// 500 ms while it is attached: a chance to push buffered data out (for a file, flush and sync).
 typedef void (*logger_sink_fn)(const char *line);
 
 // Writes a short description of the current state into buf (for example "state=REC paused=0").

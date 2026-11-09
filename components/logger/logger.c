@@ -88,7 +88,8 @@ static void enqueue(const char *line)
     }
 }
 
-// Deliver everything buffered to the sink, if one is attached.
+// Deliver everything buffered to the sink, if one is attached. When nothing is left, call the
+// sink once with NULL so it can flush.
 static void drain(void)
 {
     char line[LOGGER_LINE_MAX];
@@ -104,17 +105,20 @@ static void drain(void)
             if (s_dropped > 0) {
                 dropped = s_dropped;
                 s_dropped = 0;
-                s_busy = true;
             } else if (s_count > 0) {
                 strncpy(line, s_ring[s_tail], LOGGER_LINE_MAX - 1);
                 line[LOGGER_LINE_MAX - 1] = '\0';
                 s_tail = (s_tail + 1) % LOGGER_RING_LINES;
                 s_count--;
                 have_line = true;
-                s_busy = true;
             }
+            s_busy = true;           // delivering a line, or making the end-of-batch call
         }
         portEXIT_CRITICAL(&s_lock);
+
+        if (sink == NULL) {
+            return;
+        }
 
         if (dropped > 0) {
             char msg[LOGGER_MSG_MAX];
@@ -124,12 +128,16 @@ static void drain(void)
         } else if (have_line) {
             sink(line);
         } else {
-            return;
+            sink(NULL);              // nothing left: let the sink flush
         }
 
         portENTER_CRITICAL(&s_lock);
         s_busy = false;
         portEXIT_CRITICAL(&s_lock);
+
+        if (dropped == 0 && !have_line) {
+            return;
+        }
     }
 }
 

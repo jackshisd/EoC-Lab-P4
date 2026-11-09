@@ -8,7 +8,7 @@
 // fails, recording is unaffected.
 //
 // Screens (see the design doc, section 8):
-//   BOOT       STARTING / PLEASE WAIT
+//   BOOT       WARMING UP / PLEASE WAIT (presses are held until it is done)
 //   IDLE       READY, with a second line that rotates: hint, TIME NOT SET, last error
 //   USB mode   USB MODE / DRIVE MOUNTED
 //   Blocked    E508 / EJECT TO RECORD (a few seconds after a refused start)

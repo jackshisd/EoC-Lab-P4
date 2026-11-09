@@ -15,14 +15,14 @@ Components are added one at a time, in this order:
 4. board        pin map, shared I2C bus [DONE]
 5. app_state    state machine and event queue [DONE]
 6. input        button (short/long press) [DONE]
-7. display      OLED [TESTING] - (BOOT SHOULD SHOW WARMING UP (NOT SAVED))
+7. display      OLED [DONE]
 8. session      start/stop sequencing (stub first) [DONE]
 9. storage      SD mount (4-bit, 40 MHz), filename scan, free space, card owner
-                (FIRMWARE or USB_HOST, see design doc section 16)
+                (FIRMWARE or USB_HOST, see design doc section 16) [DONE]
 10. usb_msc     SD card reader mode in idle (read-write export). Bring-up test on the
                 devkit comes early, because it affects the board layout (High-speed
                 port, VBUS sense).
-11. media_buffer / writer / muxer   PSRAM ring buffers, single SD writer
+11. media_buffer / writer / muxer   PSRAM ring buffers, single SD writer [TESTING]
 12. video_capture   camera, ISP, H.264 encoder
 13. audio_mics / audio_contact / audio_sync
 14. gate        pause blanking

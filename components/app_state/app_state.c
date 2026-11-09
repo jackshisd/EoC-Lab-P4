@@ -36,6 +36,11 @@ static int                s_inflight;        // events posted but not yet handle
 static atomic_int         s_paused;          // read by the capture gate
 static int                s_start_failures;  // state machine task only
 
+// Input that arrives while BOOT is still running is held and applied after BOOT_DONE.
+#define MAX_HELD 4
+static msg_t              s_held[MAX_HELD];  // state machine task only
+static int                s_held_n;
+
 // ---------------------------------------------------------------------------
 // Names
 // ---------------------------------------------------------------------------
@@ -270,6 +275,22 @@ static void ignored(const msg_t *m, app_state_t s)
     logger_event("event %s ignored in %s", app_event_name(m->evt), app_state_name(s));
 }
 
+static bool is_user_input(app_evt_t e)
+{
+    return e == EVT_LONG_PRESS || e == EVT_SHORT_PRESS || e == EVT_START ||
+           e == EVT_STOP || e == EVT_PAUSE || e == EVT_RESUME;
+}
+
+static void hold(const msg_t *m)
+{
+    if (s_held_n < MAX_HELD) {
+        s_held[s_held_n++] = *m;
+        logger_event("event %s held until boot is done", app_event_name(m->evt));
+    } else {
+        logger_event("event %s dropped during boot (hold list full)", app_event_name(m->evt));
+    }
+}
+
 static void handle_fault(int code, app_state_t s)
 {
     logger_error(code, NULL);
@@ -299,12 +320,27 @@ static void handle(const msg_t *m)
     app_get_status(&st);
     app_state_t s = st.state;
 
+    if (s == APP_BOOT && is_user_input(m->evt)) {
+        hold(m);
+        return;
+    }
+
     switch (m->evt) {
     case EVT_BOOT_DONE:
         if (s == APP_BOOT) {
             set_state(APP_IDLE);
             if (st.usb_host) {
                 export_card();             // a host was already attached during boot
+            }
+
+            // Apply what was pressed while the device was warming up, in order
+            msg_t held[MAX_HELD];
+            int n = s_held_n;
+            memcpy(held, s_held, sizeof(held));
+            s_held_n = 0;
+            for (int i = 0; i < n; i++) {
+                logger_event("applying %s, held during boot", app_event_name(held[i].evt));
+                handle(&held[i]);
             }
         } else {
             logger_error(ERR_INVALID_TRANSITION, "BOOT_DONE outside BOOT");
@@ -495,6 +531,7 @@ void app_state_test_reset(void)
     portEXIT_CRITICAL(&s_lock);
     atomic_store(&s_paused, 0);
     s_start_failures = 0;
+    s_held_n = 0;
     timebase_session_end();
     ESP_LOGI(TAG, "state machine reset to BOOT (test)");
 }

@@ -36,7 +36,9 @@ static sd_pwr_ctrl_handle_t s_pwr;              // created once, reused across r
 #endif
 
 static FILE   *s_log;                           // rec_event.txt, open while mounted
+static bool    s_log_dirty;                     // lines written but not yet synced to the card
 static int64_t s_last_sync_us;
+static SemaphoreHandle_t s_log_lock;            // guards s_log between the logger task and other callers
 
 // ---------------------------------------------------------------------------
 // Log file (the logger's sink)
@@ -46,16 +48,25 @@ static void log_sink(const char *line)
     if (s_log == NULL) {
         return;
     }
-    fputs(line, s_log);
-    fputc('\n', s_log);
-    fflush(s_log);
 
-    // Push to the card at most once a second, so logging does not compete with the recording
+    xSemaphoreTake(s_log_lock, portMAX_DELAY);
+    if (line != NULL) {
+        fputs(line, s_log);
+        fputc('\n', s_log);
+        s_log_dirty = true;
+    }
+
+    // The logger calls with line == NULL when its buffer is empty, and at least every 500 ms.
+    // That is the moment to push to the card, at most 4 times a second, so the tail of the log
+    // is never left unsynced and logging does not compete with a recording.
     int64_t now = timebase_now_us();
-    if (now - s_last_sync_us > 1000000) {
+    if (line == NULL && s_log_dirty && (now - s_last_sync_us) >= 250000) {
+        fflush(s_log);
         fsync(fileno(s_log));
         s_last_sync_us = now;
+        s_log_dirty = false;
     }
+    xSemaphoreGive(s_log_lock);
 }
 
 static void log_attach(void)
@@ -68,6 +79,7 @@ static void log_attach(void)
         logger_error(ERR_FILE_OPEN_FAILED, "cannot open the event log file");
         return;
     }
+    s_log_dirty = false;
     s_last_sync_us = timebase_now_us();
     logger_set_sink(log_sink);                  // delivers everything buffered so far
 }
@@ -79,10 +91,14 @@ static void log_detach(void)
     }
     logger_flush(1000);
     logger_set_sink(NULL);                      // waits for a delivery in progress
+
+    xSemaphoreTake(s_log_lock, portMAX_DELAY);
     fflush(s_log);
     fsync(fileno(s_log));
     fclose(s_log);
     s_log = NULL;
+    s_log_dirty = false;
+    xSemaphoreGive(s_log_lock);
 }
 
 // ---------------------------------------------------------------------------
@@ -271,6 +287,11 @@ esp_err_t storage_init(void)
         return ESP_ERR_NO_MEM;
     }
 
+    s_log_lock = xSemaphoreCreateMutex();
+    if (s_log_lock == NULL) {
+        return ESP_ERR_NO_MEM;
+    }
+
     static const session_stage_t stage = { "storage", stage_start, stage_stop };
     esp_err_t err = session_register_stage(&stage);
     if (err != ESP_OK) {
@@ -401,4 +422,22 @@ void storage_note_file_close(void)
         s_open_files--;
     }
     if (s_mutex) xSemaphoreGive(s_mutex);
+}
+
+esp_err_t storage_log_sync(void)
+{
+    if (s_owner != CARD_FIRMWARE || s_log == NULL || s_log_lock == NULL) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    logger_flush(1000);                         // get every buffered line into the file first
+
+    xSemaphoreTake(s_log_lock, portMAX_DELAY);
+    if (s_log != NULL) {
+        fflush(s_log);
+        fsync(fileno(s_log));
+        s_last_sync_us = timebase_now_us();
+        s_log_dirty = false;
+    }
+    xSemaphoreGive(s_log_lock);
+    return ESP_OK;
 }

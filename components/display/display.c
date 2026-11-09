@@ -41,7 +41,7 @@ static void build_screen(const app_status_t *st, int64_t now, screen_t *sc)
 
     switch (st->state) {
     case APP_BOOT:
-        copy_text(sc->line1, sizeof(sc->line1), "STARTING");
+        copy_text(sc->line1, sizeof(sc->line1), "WARMING UP");
         copy_text(sc->line2, sizeof(sc->line2), "PLEASE WAIT");
         break;
 

@@ -61,6 +61,10 @@ uint32_t storage_session_id(void);
 // Builds "/sdcard/000042_MIC.WAV" from an id and a suffix such as "MIC.WAV".
 void storage_session_path(uint32_t id, const char *suffix, char *out, size_t out_len);
 
+// Make everything logged so far visible on the card: flush the logger, then sync rec_event.txt.
+// The log also syncs itself within about a second of the last line, and before every unmount.
+esp_err_t storage_log_sync(void);
+
 // Writers call these around every open file. Handing the card to a USB host is refused while any
 // file is open.
 void storage_note_file_open(void);
