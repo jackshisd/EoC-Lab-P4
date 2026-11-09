@@ -24,6 +24,7 @@
 #include "storage.h"
 #include "media_buffer.h"
 #include "writer.h"
+#include "video_capture.h"
 
 static const char *TAG = "selftest";
 
@@ -913,6 +914,265 @@ static void writer_check(void)
 }
 
 // ---------------------------------------------------------------------------
+// video_capture: the real camera and encoder through the real buffers, writer and SD card
+// ---------------------------------------------------------------------------
+#define VIDEO_TEST_FPS 30                       // the sensor mode set in menuconfig (OV5647 1080p30)
+
+static int nal_at(const uint8_t *d, size_t len, int type)
+{
+    for (size_t i = 0; i + 4 < len; i++) {
+        if (d[i] == 0 && d[i + 1] == 0 && d[i + 2] == 1) {
+            if ((d[i + 3] & 0x1F) == type) {
+                return (int)((i > 0 && d[i - 1] == 0) ? i - 1 : i);
+            }
+            i += 2;
+        }
+    }
+    return -1;
+}
+
+// A decodable raw H.264 file starts with a start code and an SPS, followed by an IDR slice.
+static bool vid_starts_decodable(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) {
+        return false;
+    }
+    static uint8_t h[1024];
+    size_t n = fread(h, 1, sizeof(h), f);
+    fclose(f);
+    int sps = nal_at(h, n, 7);
+    int idr = nal_at(h, n, 5);
+    return n >= 4 && sps == 0 && idr > sps;
+}
+
+static long file_size(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) {
+        return -1;
+    }
+    fseek(f, 0, SEEK_END);
+    long n = ftell(f);
+    fclose(f);
+    return n;
+}
+
+typedef struct {
+    int       n;
+    long long first_us, last_us, max_gap_us;
+} vtimes_t;
+
+// Reads the V lines of TIME.TXT: "V frame time offset keyframe".
+static bool read_video_times(const char *path, vtimes_t *vt)
+{
+    memset(vt, 0, sizeof(*vt));
+    FILE *f = fopen(path, "r");
+    if (!f) {
+        return false;
+    }
+    char line[160];
+    long long prev = 0;
+    while (fgets(line, sizeof(line), f)) {
+        unsigned fr;
+        long long ts;
+        unsigned long long off;
+        int key;
+        if (strncmp(line, "V ", 2) != 0 || sscanf(line, "V %u %lld %llu %d", &fr, &ts, &off, &key) != 4) {
+            continue;
+        }
+        if (vt->n == 0) {
+            vt->first_us = ts;
+        } else if (ts - prev > vt->max_gap_us) {
+            vt->max_gap_us = ts - prev;
+        }
+        prev = ts;
+        vt->n++;
+    }
+    vt->last_us = prev;
+    fclose(f);
+    return vt->n > 0;
+}
+
+// The real pause gate in app_state (IDLE accepts PAUSE and RESUME and arms the flag).
+static void set_gate(bool paused)
+{
+    app_post_event(paused ? EVT_PAUSE : EVT_RESUME, 0);
+    app_flush(1000);
+}
+
+typedef struct {
+    uint32_t       id;
+    writer_stats_t ws;
+    video_stats_t  vs;
+} vrun_t;
+
+// One session through the session hooks: phase i lasts ms[i] with the gate set to paused[i].
+static bool video_run(vrun_t *r, const bool *paused, const int *ms, int phases)
+{
+    const app_hooks_t *h = session_hooks();
+    memset(r, 0, sizeof(*r));
+
+    set_gate(paused[0]);
+    timebase_session_begin();
+    if (h->start() != 0) {
+        timebase_session_end();
+        set_gate(false);
+        return false;
+    }
+    r->id = storage_session_id();
+    for (int i = 0; i < phases; i++) {
+        if (i > 0) {
+            set_gate(paused[i]);
+        }
+        vTaskDelay(pdMS_TO_TICKS(ms[i]));
+    }
+    int stop = h->stop();
+    timebase_session_end();
+    set_gate(false);
+
+    writer_get_stats(&r->ws);
+    video_get_stats(&r->vs);
+    ESP_LOGI(TAG, "session %06u: %u frames (%u live, %u blanked, %u keyframes), %u refused, %u skipped for a keyframe, %u dropped while paused",
+             (unsigned)r->id, (unsigned)r->vs.pushed, (unsigned)r->vs.live_frames, (unsigned)r->vs.blanked_frames,
+             (unsigned)r->vs.keyframes, (unsigned)r->vs.refused, (unsigned)r->vs.skipped_for_key,
+             (unsigned)r->vs.blank_dropped);
+    return stop == 0;
+}
+
+static void delete_session(uint32_t id, bool keep_video)
+{
+    static const char *const all[] = { "MIC.WAV", "CT.WAV", "VID.264", "TIME.TXT" };
+    char path[96];
+    for (size_t i = 0; i < sizeof(all) / sizeof(all[0]); i++) {
+        bool is_video = (strcmp(all[i], "VID.264") == 0 || strcmp(all[i], "TIME.TXT") == 0);
+        if (keep_video && is_video) {
+            continue;
+        }
+        storage_session_path(id, all[i], path, sizeof(path));
+        unlink(path);
+    }
+}
+
+static void video_check(void)
+{
+    const video_config_t def = VIDEO_CONFIG_DEFAULT();
+    char path[96];
+    video_stats_t vs;
+
+    int64_t t0 = timebase_now_us();
+    check(video_init(board_i2c_bus(), NULL) == ESP_OK, "camera and H.264 encoder start (is the OV5647 connected?)");
+    if (!video_available()) {
+        ESP_LOGE(TAG, "video: no camera (E%d), skipping the rest", video_last_error());
+        return;
+    }
+    check(video_wait_ready(15000), "the camera warms up");
+    ESP_LOGI(TAG, "warm-up took %d ms", (int)((timebase_now_us() - t0) / 1000));
+
+    video_get_stats(&vs);
+    ESP_LOGI(TAG, "camera %ux%u, slowest encode so far %d ms", (unsigned)vs.width, (unsigned)vs.height,
+             (int)vs.max_encode_ms);
+    check(vs.width > 0 && vs.height > 0, "the camera reports its frame size");
+    check(vs.has_headers, "SPS/PPS seen and cached");
+
+    uint32_t c0 = vs.frames_captured, e0 = vs.encode_errors, g0 = vs.seq_gaps;
+    vTaskDelay(pdMS_TO_TICKS(2000));
+    video_get_stats(&vs);
+    int fps10 = (int)(vs.frames_captured - c0) * 10 / 2;
+    ESP_LOGI(TAG, "idle: %d.%d fps, %u camera frames skipped", fps10 / 10, fps10 % 10, (unsigned)(vs.seq_gaps - g0));
+    check(near(fps10, VIDEO_TEST_FPS * 10, 50), "the camera delivers the expected frame rate (within 5 fps)");
+    check(vs.encode_errors == e0, "no encoder errors while idle");
+
+    if (storage_owner() != CARD_FIRMWARE) {
+        ESP_LOGE(TAG, "the rest of the video checks need the SD card, skipping");
+        s_fails++;
+        return;
+    }
+
+    // The real pause gate lives in app_state; put it in IDLE so PAUSE and RESUME just arm it
+    app_state_test_reset();
+    app_post_event(EVT_BOOT_DONE, 0);
+    app_flush(2000);
+
+    // 1. Live recording
+    ESP_LOGI(TAG, "---- video test: 3 s live ----");
+    vrun_t r;
+    const bool live_p[] = { false };
+    const int  live_ms[] = { 3000 };
+    check(video_run(&r, live_p, live_ms, 1), "live session starts and stops");
+    int min_frames = r.vs.force_key_ok ? 3 * VIDEO_TEST_FPS - 10 : 3 * VIDEO_TEST_FPS - def.gop - 10;
+    if (!r.vs.force_key_ok) {
+        ESP_LOGW(TAG, "the encoder cannot force keyframes: a recording starts at the next regular keyframe");
+    }
+    check((int)r.vs.pushed >= min_frames, "about 3 s of frames were recorded");
+    check(r.vs.refused == 0, "the video buffer refused nothing");
+    check(r.vs.blanked_frames == 0, "no frame was blanked");
+    check(r.ws.chunks[STREAM_VIDEO] == r.vs.pushed && r.ws.bytes[STREAM_VIDEO] == r.vs.live_bytes,
+          "the writer wrote every frame the camera pushed");
+    if (r.vs.live_frames > 0) {
+        ESP_LOGI(TAG, "average live frame %u bytes (%u kbps)", (unsigned)(r.vs.live_bytes / r.vs.live_frames),
+                 (unsigned)(r.vs.live_bytes / r.vs.live_frames * 8 * VIDEO_TEST_FPS / 1000));
+    }
+
+    storage_session_path(r.id, "VID.264", path, sizeof(path));
+    check(vid_starts_decodable(path), "VID.264 starts with SPS/PPS and a keyframe");
+    check(file_size(path) == (long)r.ws.bytes[STREAM_VIDEO], "VID.264 holds every byte written");
+
+    storage_session_path(r.id, "TIME.TXT", path, sizeof(path));
+    vtimes_t vt;
+    check(read_video_times(path, &vt) && vt.n == (int)r.vs.pushed, "TIME.TXT has one V line per frame");
+    if (vt.n > 1) {
+        long long avg = (vt.last_us - vt.first_us) / (vt.n - 1);
+        ESP_LOGI(TAG, "first frame at %lld ms, average interval %lld us, longest gap %lld ms",
+                 vt.first_us / 1000, avg, vt.max_gap_us / 1000);
+        check(near(avg, 1000000 / VIDEO_TEST_FPS, 1000000 / VIDEO_TEST_FPS * 15 / 100),
+              "frame timestamps step by one frame interval");
+        check(vt.max_gap_us < 3 * 1000000 / VIDEO_TEST_FPS, "no gap longer than 3 frames");
+        check(vt.first_us < (r.vs.force_key_ok ? 300000 : 1300000), "the first frame comes soon after the start");
+    }
+    delete_session(r.id, false);
+
+    // 2. Pause in the middle: live, paused, live
+    ESP_LOGI(TAG, "---- video test: 2 s live, 2 s paused, 2 s live (point the camera at something bright) ----");
+    const bool pause_p[] = { false, true, false };
+    const int  pause_ms[] = { 2000, 2000, 2000 };
+    check(video_run(&r, pause_p, pause_ms, 3), "session with a pause in the middle starts and stops");
+    check((int)r.vs.blanked_frames >= VIDEO_TEST_FPS && (int)r.vs.live_frames >= 2 * VIDEO_TEST_FPS,
+          "frames were recorded live and paused");
+    check(r.vs.refused == 0 && r.vs.blank_dropped == 0, "no frame was lost around the pause");
+    uint32_t avg_live = r.vs.live_frames ? (uint32_t)(r.vs.live_bytes / r.vs.live_frames) : 0;
+    uint32_t avg_blank = r.vs.blanked_frames ? (uint32_t)(r.vs.blanked_bytes / r.vs.blanked_frames) : 0;
+    ESP_LOGI(TAG, "average frame: live %u bytes, blanked %u bytes", (unsigned)avg_live, (unsigned)avg_blank);
+    check(avg_blank * 4 < avg_live, "blanked frames are a fraction of the size of live ones (black, not live)");
+    storage_session_path(r.id, "TIME.TXT", path, sizeof(path));
+    check(count_lines_starting(path, "B V ") == 2, "TIME.TXT marks where the pause starts and ends");
+    storage_session_path(r.id, "VID.264", path, sizeof(path));
+    check(vid_starts_decodable(path), "VID.264 starts with SPS/PPS and a keyframe");
+    delete_session(r.id, true);
+    ESP_LOGI(TAG, "kept %06u_VID.264 and %06u_TIME.TXT on the card: the middle 2 s must be uniformly black "
+                  "(ffmpeg -framerate %d -i %06u_VID.264 -c copy pause.mp4, or tools/verify_privacy.py)",
+             (unsigned)r.id, (unsigned)r.id, VIDEO_TEST_FPS, (unsigned)r.id);
+
+    // 3. Fail closed: without a black frame, paused video is dropped, never encoded live
+    ESP_LOGI(TAG, "---- video test: paused with no black frame ----");
+    video_test_break_blank(true);
+    const bool fc_p[] = { true };
+    const int  fc_ms[] = { 1500 };
+    check(video_run(&r, fc_p, fc_ms, 1), "session with a broken black frame starts and stops");
+    video_test_break_blank(false);
+    check(r.vs.pushed == 0 && r.vs.blank_dropped > 0, "paused frames were dropped, not sent live");
+    check(r.ws.chunks[STREAM_VIDEO] == 0, "nothing reached the writer");
+    storage_session_path(r.id, "VID.264", path, sizeof(path));
+    check(file_size(path) < 0, "no video file was created");
+    delete_session(r.id, false);
+
+    video_get_stats(&vs);
+    ESP_LOGI(TAG, "video totals: %u captured, %u encoded, %u encode errors, %u camera frames skipped, slowest encode %d ms",
+             (unsigned)vs.frames_captured, (unsigned)vs.frames_encoded, (unsigned)vs.encode_errors,
+             (unsigned)vs.seq_gaps, (int)vs.max_encode_ms);
+}
+
+// ---------------------------------------------------------------------------
 // Demo: the real boot screens, driven by the button
 // ---------------------------------------------------------------------------
 static void demo_boot(void)
@@ -950,6 +1210,7 @@ void selftest_main(void)
     storage_check();
     buffer_check();
     writer_check();
+    video_check();                              // after the writer tests, which push synthetic video
 
     if (s_fails == 0) {
         ESP_LOGI(TAG, "ALL CHECKS PASSED");

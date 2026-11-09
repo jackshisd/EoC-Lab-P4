@@ -14,10 +14,10 @@
 // The I2C bus is created here once (board_init) and shared by everything on SDA/SCL:
 // the OLED now, the ES8388 contact codec and an RTC later.
 //
-// Known issue to resolve when video_capture is added: the camera's control bus (SCCB) uses
-// the same I2C pair. esp_video creates its own bus on port 0 by default, so either board_init
-// runs first and the camera is given this handle, or esp_video creates the bus first and
-// board fetches it with i2c_master_get_bus_handle(). One owner only.
+// The camera's control bus (SCCB) uses the same I2C pair. board owns the bus: board_init runs
+// first and video_capture hands this handle to esp_video (init_sccb = false), so esp_video
+// never creates a bus of its own. The camera's reset and power-down pins are not wired on the
+// devkit; if the custom board wires them, add them to the pin list and to video_config_t.
 
 // ---------------------------------------------------------------------------
 // Pin map

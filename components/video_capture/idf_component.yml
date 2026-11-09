@@ -1,0 +1,4 @@
+dependencies:
+  # Same version as the camera test (dependencies.lock: esp_video 2.5.0, IDF 6.1.0).
+  # It brings esp_cam_sensor 2.6.x, esp_h264 1.4.x and esp_ipa 2.4.x with it.
+  espressif/esp_video: "2.5.0"

@@ -14,9 +14,12 @@
 #include "session.h"
 #include "storage.h"
 #include "writer.h"
+#include "video_capture.h"
 #include "input.h"
 #include "display.h"
 #include "selftest.h"
+
+#define VIDEO_WARMUP_TIMEOUT_MS  10000      // longest the WARMING UP screen waits for the camera
 
 static void boot(void)
 {
@@ -24,7 +27,7 @@ static void boot(void)
     logger_event("%s v%s starting", APP_NAME, APP_VERSION);
     logger_boot_reason();
 
-    // Shared I2C bus (OLED now; the contact codec and an RTC later)
+    // Shared I2C bus (OLED and camera now; the contact codec and an RTC later)
     i2c_master_bus_handle_t bus = NULL;
     if (board_init() == ESP_OK) {
         bus = board_i2c_bus();
@@ -50,12 +53,19 @@ static void boot(void)
     if (writer_init(NULL) != ESP_OK) {       // 2. the files and the single SD writer
         logger_error(ERR_SELF_TEST_FAILED, "writer init failed");
     }
-    // 3. audio_init()   comes with the audio components
-    // 4. video_init()   comes with the video components
+    // 3. audio_init()   comes with the audio components (registered before video)
+    if (video_init(bus, NULL) != ESP_OK) {   // 4. camera and H.264 encoder, running from now on
+        logger_event("video unavailable (E%d); sessions record audio only", video_last_error());
+    }
 
     if (storage_owner() != CARD_FIRMWARE) {
         int code = storage_last_error() ? storage_last_error() : ERR_NO_SD_CARD;
         logger_error(code, "no usable SD card at boot");
+    }
+
+    // Let exposure and white balance settle while the screen says WARMING UP
+    if (video_available() && !video_wait_ready(VIDEO_WARMUP_TIMEOUT_MS)) {
+        logger_event("camera still warming up after %d ms, going on", VIDEO_WARMUP_TIMEOUT_MS);
     }
 
     app_post_event(EVT_BOOT_DONE, 0);
