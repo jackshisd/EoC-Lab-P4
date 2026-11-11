@@ -360,8 +360,8 @@ static void handle(const msg_t *m)
         break;
 
     case EVT_SHORT_PRESS:
-        if (s == APP_RECORDING) {
-            set_pause(!st.paused);
+        if (s == APP_RECORDING || s == APP_IDLE) {
+            set_pause(!st.paused);          // in IDLE this arms or clears the pause for the next recording
         } else {
             ignored(m, s);
         }

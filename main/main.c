@@ -42,7 +42,7 @@ static void boot(void)
     if (bus != NULL && display_init(bus) != ESP_OK) {
         logger_error(ERR_OLED_INIT_FAILED, NULL);
     }
-    if (input_init(BOARD_BUTTON_GPIO) != ESP_OK) {
+    if (input_init(BOARD_REC_BUTTON_GPIO, BOARD_PRIVACY_BUTTON_GPIO) != ESP_OK) {
         logger_error(ERR_SELF_TEST_FAILED, "button init failed");
     }
 

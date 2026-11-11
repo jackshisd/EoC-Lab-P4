@@ -21,12 +21,12 @@ Components are added one at a time, in this order:
                 (FIRMWARE or USB_HOST, see design doc section 16) [DONE]
 10. usb_msc     SD card reader mode in idle (read-write export). Bring-up test on the
                 devkit comes early, because it affects the board layout (High-speed
-                port, VBUS sense).
-11. media_buffer / writer / muxer   PSRAM ring buffers, single SD writer [TESTING]
-12. video_capture   camera, ISP, H.264 encoder
-13. audio_mics / audio_contact / audio_sync
-14. gate        pause blanking
-15. watchdog, ble_ctrl
+                port, VBUS sense). [TODO]
+11. media_buffer / writer / muxer   PSRAM ring buffers, single SD writer [DONE]
+12. video_capture   camera, ISP, H.264 encoder [DONE]
+13. audio_mics / audio_contact / audio_sync [TODO]
+14. gate        pause blanking [TODO]
+15. watchdog, ble_ctrl [TODO]
 
 Rules:
 - Low-level components never call app_state. They return errors or post events.

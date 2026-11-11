@@ -27,7 +27,8 @@
 #define BOARD_I2C_SCL_GPIO          8
 #define BOARD_I2C_FREQ_HZ           100000      // the camera's control bus runs at 100 kHz
 
-#define BOARD_BUTTON_GPIO           33          // to GND, internal pull-up
+#define BOARD_REC_BUTTON_GPIO       33          // record: hold to start / stop. To GND, internal pull-up
+#define BOARD_PRIVACY_BUTTON_GPIO   47          // privacy: press to pause / resume. To GND, internal pull-up
 
 // Two ICS-43434 microphones, I2S controller A (P4 is master)
 #define BOARD_MIC_BCLK_GPIO         20
@@ -61,7 +62,8 @@
 #define BOARD_PIN_LIST(X) \
     X(I2C_SDA,        BOARD_I2C_SDA_GPIO,         "I2C data") \
     X(I2C_SCL,        BOARD_I2C_SCL_GPIO,         "I2C clock") \
-    X(BUTTON,         BOARD_BUTTON_GPIO,          "button") \
+    X(REC_BUTTON,     BOARD_REC_BUTTON_GPIO,      "record button") \
+    X(PRIVACY_BUTTON, BOARD_PRIVACY_BUTTON_GPIO,  "privacy button") \
     X(MIC_BCLK,       BOARD_MIC_BCLK_GPIO,        "mic I2S bit clock") \
     X(MIC_WS,         BOARD_MIC_WS_GPIO,          "mic I2S word select") \
     X(MIC_DIN,        BOARD_MIC_DIN_GPIO,         "mic I2S data in") \

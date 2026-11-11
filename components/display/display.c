@@ -57,6 +57,10 @@ static void build_screen(const app_status_t *st, int64_t now, screen_t *sc)
             copy_text(sc->line1, sizeof(sc->line1), "SAVED");
             snprintf(sc->line2, sizeof(sc->line2), "SESSION %u %02d:%02d:%02d",
                      (unsigned)st->session_count, sec / 3600, (sec / 60) % 60, sec % 60);
+        } else if (st->paused) {
+            copy_text(sc->line1, sizeof(sc->line1), "READY");
+            copy_text(sc->line2, sizeof(sc->line2), "PRIVACY ON");
+            sc->dot = 3;                                   // pause bars, as while recording
         } else {
             copy_text(sc->line1, sizeof(sc->line1), "READY");
 
@@ -64,7 +68,7 @@ static void build_screen(const app_status_t *st, int64_t now, screen_t *sc)
             char err_text[40];
             const char *msgs[3];
             int n = 0;
-            msgs[n++] = "HOLD BUTTON TO REC";
+            msgs[n++] = "HOLD REC TO START";
             if (!timebase_wall_valid()) {
                 msgs[n++] = "TIME NOT SET";
             }

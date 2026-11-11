@@ -20,7 +20,8 @@
 // Inputs
 //   Long press   IDLE: start (refused while a USB host holds the card, E508)
 //                RECORDING: stop      ERROR: reboot
-//   Short press  RECORDING: toggle pause. Ignored elsewhere.
+//   Short press  (privacy button) RECORDING: toggle pause. IDLE: arm or clear the pause that the
+//                next recording starts with. Ignored elsewhere.
 //   EVT_PAUSE / EVT_RESUME are explicit and idempotent (for BLE). In IDLE they arm or clear a
 //   pause that the next recording starts with.
 //

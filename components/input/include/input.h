@@ -15,5 +15,15 @@
 // holding the button at power-on never starts a recording. A button held for over 10 s is
 // reported once as E620 (stuck).
 
-// Configure the pin (input, internal pull-up, pressed = low) and start the polling task.
-esp_err_t input_init(int gpio);
+// The two buttons: debounce plus press detection. Both pins are inputs with the internal
+// pull-up; pressed = low. The pin must hold the same level for 30 ms.
+//
+//   Record   held for 500 ms: EVT_LONG_PRESS (start or stop; reboot from ERROR), reported while
+//            still held. A shorter press does nothing, so a bump cannot end a recording.
+//   Privacy  EVT_SHORT_PRESS as soon as it is pressed (toggle pause, or arm it in IDLE).
+//
+// What an event means depends on the state, and that logic lives in app_state, not here.
+// A button already held down when input_init() runs must be released before it counts.
+// A button held for over 10 s is reported once as E620 (stuck).
+
+esp_err_t input_init(int rec_gpio, int privacy_gpio);

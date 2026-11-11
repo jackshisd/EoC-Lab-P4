@@ -271,7 +271,9 @@ static void app_state_check(void)
     st = post_and_get(EVT_BOOT_DONE, 0);
     check(st.state == APP_IDLE, "BOOT_DONE moves to IDLE");
     st = post_and_get(EVT_SHORT_PRESS, 0);
-    check(st.state == APP_IDLE && !st.paused, "a short press in IDLE does nothing");
+    check(st.state == APP_IDLE && st.paused, "privacy press in IDLE arms the pause");
+    st = post_and_get(EVT_SHORT_PRESS, 0);
+    check(st.state == APP_IDLE && !st.paused, "a second privacy press clears it");
 
     // Start, pause, resume, stop
     st = post_and_get(EVT_LONG_PRESS, 0);
@@ -1189,7 +1191,8 @@ static void demo_boot(void)
     if (display_init(board_i2c_bus()) != ESP_OK) {
         logger_error(ERR_OLED_INIT_FAILED, NULL);
     }
-    if (input_init(BOARD_BUTTON_GPIO) != ESP_OK) {
+    
+    if (input_init(BOARD_REC_BUTTON_GPIO, BOARD_PRIVACY_BUTTON_GPIO) != ESP_OK) {
         logger_error(ERR_SELF_TEST_FAILED, "button init failed");
     }
     ESP_LOGI(TAG, "demo: WARMING UP for 3 s (presses are held), then READY");

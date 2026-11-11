@@ -9,7 +9,8 @@
 //
 // Screens (see the design doc, section 8):
 //   BOOT       WARMING UP / PLEASE WAIT (presses are held until it is done)
-//   IDLE       READY, with a second line that rotates: hint, TIME NOT SET, last error
+//   IDLE       READY, with a second line that rotates: hint, TIME NOT SET, last error.
+//              READY / PRIVACY ON with pause bars while a pause is armed
 //   USB mode   USB MODE / DRIVE MOUNTED
 //   Blocked    E508 / EJECT TO RECORD (a few seconds after a refused start)
 //   STARTING   STARTING

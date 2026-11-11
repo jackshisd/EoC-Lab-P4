@@ -2,18 +2,20 @@
 
 State machine, audio and sync architecture, OLED screens, and error code system for the P4 rewrite of the helmet-mounted recorder.
 
-**Status:** design draft, revision 3. Items marked `*` in the error tables are new (not in the old ESP32-S3 guide).
+**Status:** design draft, revision 4. Items marked `*` in the error tables are new (not in the old ESP32-S3 guide).
 
 **Revision 2 changes:** audio path updated to the real parts (2x ICS-43434 digital mics plus the existing ES8388 contact board, 3 channels, no ES7210). Added the audio clock and sync architecture, sample-rate decision, time handling without an RTC, file naming, contact-board power switching, new error codes (E312, E313), and an open-items list.
 
 **Revision 3 changes:** added USB mass storage reader mode (section 16): in idle, with a laptop attached, the device acts as an SD card reader. This adds an explicit SD card owner (firmware or USB host), a rule that recording is refused while the host holds the card, read-write export, hardware requirements for the USB port (High-speed, VBUS sense), new events, two OLED screens, error code E508, and new open items.
+
+**Revision 4 changes:** two buttons instead of one. The record button (hold) starts and stops a recording; the privacy button (press) pauses and resumes it, and in idle arms a pause that the next recording starts with. Updated the transitions, the input rules, and the Ready screen (screen 6).
 
 **Hardware assumed:**
 - ESP32-P4 plus a C6 radio (ESP-Hosted)
 - 2x ICS-43434 I2S MEMS microphones
 - Existing ES8388 contact-mic board (I2S slave, needs MCLK, I2C control, no reset pin)
 - MIPI-CSI camera (sensor not yet chosen)
-- SD card (SDMMC 4-bit), SSD1306 OLED, one button
+- SD card (SDMMC 4-bit), SSD1306 OLED, two buttons: record and privacy
 - USB device port to a laptop (High-speed preferred, with VBUS sensing), used in idle for SD card reader mode (section 16)
 - RTC optional
 
@@ -46,7 +48,7 @@ State machine, audio and sync architecture, OLED screens, and error code system 
 - **One timeline.** Every audio block and video frame carries a timestamp on the same master timeline (section 3.5).
 - **One clock for audio.** The P4 drives MCLK, BCLK, and WS to every audio device, so all three channels sample on the same clock.
 - **One gate.** Pause is enforced at a single point before the ring buffers. Every audio channel and the video go through it.
-- **One event queue.** Button, BLE, and the watchdog all post events. Only the state machine task changes state.
+- **One event queue.** The buttons, BLE, and the watchdog all post events. Only the state machine task changes state.
 - **Fail closed.** If the pause flag or the blanking path is in doubt, blank the output.
 - **Never overwrite.** Existing files are never truncated or replaced. Cards are never auto-formatted.
 - **One owner for the SD card.** Either the firmware (filesystem mounted) or a USB host (raw sectors exported) owns the card, never both at once (section 16).
@@ -220,44 +222,48 @@ PAUSED is a sub-state of RECORDING, not a separate top-level state. Pausing does
 |---|---|---|---|
 | BOOT | init OK | IDLE | |
 | BOOT | init fail | ERROR | Log the cause |
-| IDLE | long press or BLE start | STARTING | |
-| IDLE | short press | (nothing) | Ignored, as in the old unit |
-| IDLE | long press or BLE start, USB host holds the card | IDLE | Refused (E508). Allowed again after the host ejects the drive or the cable is unplugged |
+| IDLE | record button (long press) or BLE start | STARTING | |
+| IDLE | privacy button | IDLE | Arms or clears the pause that the next recording starts with |
+| IDLE | record button or BLE start, USB host holds the card | IDLE | Refused (E508). Allowed again after the host ejects the drive or the cable is unplugged |
 | IDLE | USB host attached | IDLE | Unmount the filesystem and export the card (card owner becomes USB_HOST) |
 | IDLE | USB host detached or drive ejected | IDLE | Remove the medium from the host, remount the filesystem, check it (E210), card owner becomes FIRMWARE |
 | ACTIVE or PAUSED | USB host attached | same state | The card is not exported while recording. It is exported after STOPPING if the host is still attached |
 | STARTING | files and capture ready | RECORDING / ACTIVE | Or PAUSED if pause was armed before start |
 | STARTING | fail, retries left | IDLE | Show the reason, count the failure |
 | STARTING | fail, retries exhausted | ERROR | |
-| ACTIVE | short press or BLE pause | PAUSED | Takes effect at the next block boundary |
-| PAUSED | short press or BLE resume | ACTIVE | |
+| ACTIVE | privacy button or BLE pause | PAUSED | Takes effect at the next block boundary |
+| PAUSED | privacy button or BLE resume | ACTIVE | |
 | ACTIVE or PAUSED | stall or overrun | same state | Recover internally, pause flag untouched |
-| ACTIVE or PAUSED | long press or BLE stop | STOPPING | |
+| ACTIVE or PAUSED | record button or BLE stop | STOPPING | |
 | ACTIVE or PAUSED | fatal error | STOPPING, then ERROR | Save what can be saved |
 | STOPPING | files closed, SD released | IDLE | Shows "Saved" |
-| ERROR | long press or reset | BOOT | Hardware faults will re-trigger, which is correct |
+| ERROR | record button (long press) or reset | BOOT | Hardware faults will re-trigger, which is correct |
 
 ### 5.3 Input rules
 
 How to read this table: it says what each input does in each state. Every input becomes an event in the same queue, so a button press and a BLE command are handled identically.
 
+The two buttons:
+- **Record button:** acts when held for 500 ms (`EVT_LONG_PRESS`), while still held. A shorter press does nothing, so a bump cannot end a recording.
+- **Privacy button:** acts as soon as it is pressed (`EVT_SHORT_PRESS`), so blanking starts with the least delay.
+
 | Input | IDLE | STARTING / STOPPING | ACTIVE | PAUSED |
 |---|---|---|---|---|
-| Long press | Start | Ignore (or queue) | Stop | Stop |
-| Short press | Nothing | Ignore (or queue) | Pause | Resume |
+| Record button (long press) | Start | Ignore (or queue) | Stop | Stop |
+| Privacy button | Arm or clear pause | Ignore (or queue) | Pause | Resume |
 | BLE start | Start | Ignore | Nothing | Nothing |
 | BLE stop | Nothing | Ignore | Stop | Stop |
 | BLE pause | Nothing | Ignore | Pause | Nothing |
 | BLE resume | Nothing | Ignore | Nothing | Resume |
 
-Also: BOOT ignores all input. ERROR accepts only a long press, which clears the error and returns to BOOT.
+Also: BOOT holds button and BLE input (up to 4 events) and applies it once boot is done, so a privacy press during warm-up arms the pause. ERROR accepts only the record button, which clears the error and returns to BOOT.
 
-- BLE uses **explicit** pause and resume commands, never a toggle. Repeating an explicit command is harmless, while a repeated toggle can leave the phone and device disagreeing. Only the physical button toggles, because the user can see the OLED.
+- BLE uses **explicit** pause and resume commands, never a toggle. Repeating an explicit command is harmless, while a repeated toggle can leave the phone and device disagreeing. Only the physical privacy button toggles, because the user can see the OLED.
 - Stop works from PAUSED, so a user never has to resume just to end a session.
 - STARTING and STOPPING ignore input because files are opening or closing. A reasonable middle path: queue only a stop that arrives during STARTING, and ignore everything else.
 - Ignore repeated BLE signals within about 500 ms.
 - A start request (long press or BLE start) while a USB host holds the card is refused with E508 and the state stays IDLE.
-- Allow starting in the paused state: keep a `pause_requested` value that survives IDLE so the first frame is already blank. Decide whether it clears after a session ends.
+- Allow starting in the paused state: the privacy button (or BLE pause) in IDLE arms the pause flag, so the first frame of the next recording is already blank. The pause clears when a session ends, so every recording ends with privacy off.
 
 ### 5.4 Internal structure
 
@@ -384,7 +390,7 @@ Assumes a 128x64 SSD1306 at I2C address 0x3C. Confirm for your module.
 | 3 | No SD card | Card missing | `No SD card` | `Insert card` |
 | 4 | SD error | Mount fails | `SD error` | `mount failed` / `not FAT32` |
 | 5 | Time not set | No valid time | `Ready` | `Time not set` |
-| 6 | Ready | IDLE | `Ready` | Optional: free space, BLE icon |
+| 6 | Ready | IDLE | `Ready` | Rotating hint (`HOLD REC TO START`, `TIME NOT SET`, last error). `PRIVACY ON` with pause bars while a pause is armed |
 | 7 | Starting | STARTING | `Starting...` | |
 | 8 | Recording | ACTIVE | `HH:MM:SS` | `Recording` |
 | 9 | Paused | PAUSED | `HH:MM:SS` | `Paused` |
@@ -395,7 +401,7 @@ Assumes a 128x64 SSD1306 at I2C address 0x3C. Confirm for your module.
 | 14 | USB mode | IDLE, host holds the card | `USB MODE` | `DRIVE MOUNTED` |
 | 15 | Start blocked | IDLE, start refused (E508) | `E508` | `EJECT TO RECORD` (shown for a few seconds, then screen 14) |
 
-**Overlays** (small icons in a corner of screens 6, 8, 9): BLE connected, warning marker `!` after an overrun or stall, degraded marker, low battery.
+**Overlays** (small icons in a corner of screens 6, 8, 9; the pause bars also appear on screen 6 while a pause is armed): BLE connected, warning marker `!` after an overrun or stall, degraded marker, low battery.
 
 Design notes:
 
