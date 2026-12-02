@@ -1,0 +1,19 @@
+menu "EoC Recorder"
+
+    config EOC_SELFTEST
+        bool "Build the self-test firmware instead of the product firmware"
+        default y
+        help
+            When enabled, app_main runs every component check and then a button and
+            screen demo. The checks use the SD card and create and delete files on it.
+            When disabled, app_main runs the normal boot sequence.
+
+    config EOC_SELFTEST_STRESS
+        bool "Include the long writer stress tests (about 30 s)"
+        depends on EOC_SELFTEST
+        default y
+        help
+            Records synthetic audio and video through the buffers and writer, including a
+            stalled SD card, and verifies every byte written.
+
+endmenu
