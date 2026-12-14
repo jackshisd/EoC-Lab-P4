@@ -9739,7 +9739,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 95.25 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -9761,7 +9761,7 @@
 				)
 			)
 		)
-		(property "Description" "Privacy: press to pause/resume. Active low, internal pull-up (GPIO47)."
+		(property "Description" "Privacy: press to pause/resume. Active low, internal pull-up (GPIO22)."
 			(at 95.25 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -9772,7 +9772,7 @@
 				)
 			)
 		)
-		(property "MPN" "C&K PTS645SM43SMTR92 LFS (6x6 SMD)"
+		(property "MPN" "C&K PTS645SM43-2 LFS (6x6 THT)"
 			(at 95.25 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -10609,7 +10609,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92"
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 95.25 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -10631,7 +10631,7 @@
 				)
 			)
 		)
-		(property "Description" "Record: hold to start/stop. Active low, internal pull-up (GPIO33)."
+		(property "Description" "Record: hold to start/stop. Active low, internal pull-up (GPIO3)."
 			(at 95.25 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -10642,7 +10642,7 @@
 				)
 			)
 		)
-		(property "MPN" "C&K PTS645SM43SMTR92 LFS (6x6 SMD)"
+		(property "MPN" "C&K PTS645SM43-2 LFS (6x6 THT)"
 			(at 95.25 121.92 0)
 			(hide yes)
 			(show_name no)
