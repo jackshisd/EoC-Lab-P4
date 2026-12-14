@@ -4080,6 +4080,12 @@
 		(uuid "04bcda1b-f202-47a5-a10f-fae9561b28a7")
 	)
 	(junction
+		(at 181.61 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "08273841-a2fe-455f-b0ed-fb961d32b526")
+	)
+	(junction
 		(at 229.87 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4170,6 +4176,12 @@
 		(uuid "a7943402-4787-4de7-8bdf-b308888388d2")
 	)
 	(junction
+		(at 179.07 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bf5ece8f-0fdb-4240-b5de-87b5389da912")
+	)
+	(junction
 		(at 109.22 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4251,88 +4263,6 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 58.42) (xy 179.07 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58b212e1-c497-4cde-ac91-16c0c023e7cb")
-	)
-	(wire
-		(pts
-			(xy 179.07 58.42) (xy 180.34 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a4a989e-9d15-4509-abe3-ea3a205e1f70")
-	)
-	(wire
-		(pts
-			(xy 179.07 58.42) (xy 179.07 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "500dcf90-9a4d-4acd-8b80-6c853131b42e")
-	)
-	(wire
-		(pts
-			(xy 179.07 62.23) (xy 181.61 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6114abef-00e9-4cb2-99e5-a2475042c91f")
-	)
-	(wire
-		(pts
-			(xy 181.61 62.23) (xy 181.61 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aab854a8-8d0a-439c-8d03-892066818c39")
-	)
-	(wire
-		(pts
-			(xy 181.61 66.04) (xy 181.61 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7a18a3c-c6ff-47f4-9e4b-ddc3a8acb48c")
-	)
-	(wire
-		(pts
-			(xy 181.61 66.04) (xy 187.96 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a9bb5d9-eaca-40fe-b16d-ab6d2c56e277")
-	)
-	(junction
-		(at 179.07 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bf5ece8f-0fdb-4240-b5de-87b5389da912")
-	)
-	(junction
-		(at 181.61 66.04)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "08273841-a2fe-455f-b0ed-fb961d32b526")
-	)
-	(wire
-		(pts
 			(xy 67.31 74.93) (xy 67.31 71.12)
 		)
 		(stroke
@@ -4360,6 +4290,16 @@
 			(type default)
 		)
 		(uuid "1f398bed-6a1e-4860-9256-ed9bf72602a1")
+	)
+	(wire
+		(pts
+			(xy 181.61 66.04) (xy 187.96 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a9bb5d9-eaca-40fe-b16d-ab6d2c56e277")
 	)
 	(wire
 		(pts
@@ -4423,6 +4363,16 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 58.42) (xy 179.07 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "500dcf90-9a4d-4acd-8b80-6c853131b42e")
+	)
+	(wire
+		(pts
 			(xy 222.25 149.86) (xy 233.68 149.86)
 		)
 		(stroke
@@ -4433,6 +4383,16 @@
 	)
 	(wire
 		(pts
+			(xy 177.8 58.42) (xy 179.07 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58b212e1-c497-4cde-ac91-16c0c023e7cb")
+	)
+	(wire
+		(pts
 			(xy 110.49 63.5) (xy 114.3 63.5)
 		)
 		(stroke
@@ -4440,6 +4400,16 @@
 			(type default)
 		)
 		(uuid "596d9686-137c-4f78-b382-b27574359356")
+	)
+	(wire
+		(pts
+			(xy 179.07 62.23) (xy 181.61 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6114abef-00e9-4cb2-99e5-a2475042c91f")
 	)
 	(wire
 		(pts
@@ -4563,6 +4533,16 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 58.42) (xy 180.34 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a4a989e-9d15-4509-abe3-ea3a205e1f70")
+	)
+	(wire
+		(pts
 			(xy 62.23 99.06) (xy 62.23 109.22)
 		)
 		(stroke
@@ -4630,6 +4610,16 @@
 			(type default)
 		)
 		(uuid "aa060b14-c878-48b8-806d-2c0a97e3cfb6")
+	)
+	(wire
+		(pts
+			(xy 181.61 62.23) (xy 181.61 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aab854a8-8d0a-439c-8d03-892066818c39")
 	)
 	(wire
 		(pts
@@ -4873,6 +4863,16 @@
 	)
 	(wire
 		(pts
+			(xy 181.61 66.04) (xy 181.61 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7a18a3c-c6ff-47f4-9e4b-ddc3a8acb48c")
+	)
+	(wire
+		(pts
 			(xy 110.49 62.23) (xy 110.49 63.5)
 		)
 		(stroke
@@ -5049,6 +5049,105 @@
 			(project "project_babel"
 				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133/2bd3f121-3520-47bc-9877-57792cb0b461"
 					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:SS14")
+		(at 184.15 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "05c5db1e-782b-4b13-a688-630fee73887f")
+		(property "Reference" "D6"
+			(at 184.15 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SS14"
+			(at 184.15 61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 184.15 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
+			(at 184.15 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "40V 1A Schottky Diode, SMA"
+			(at 184.15 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2480"
+			(at 192.405 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9cecee6b-ef6c-42f4-9886-f4d331def7f2")
+		)
+		(pin "2"
+			(uuid "13e84210-b33e-4232-a7e0-42ff66f4f829")
+		)
+		(instances
+			(project "Power"
+				(path "/49d73ec7-4fe8-4ddd-940f-0e266350d39b"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+			(project "project_babel"
+				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133/2bd3f121-3520-47bc-9877-57792cb0b461"
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -8370,105 +8469,6 @@
 			(project "project_babel"
 				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133/2bd3f121-3520-47bc-9877-57792cb0b461"
 					(reference "D5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:SS14")
-		(at 184.15 58.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "05c5db1e-782b-4b13-a688-630fee73887f")
-		(property "Reference" "D6"
-			(at 184.15 55.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "SS14"
-			(at 184.15 61.0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 184.15 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
-			(at 184.15 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "40V 1A Schottky Diode, SMA"
-			(at 184.15 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C2480"
-			(at 192.405 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9cecee6b-ef6c-42f4-9886-f4d331def7f2")
-		)
-		(pin "2"
-			(uuid "13e84210-b33e-4232-a7e0-42ff66f4f829")
-		)
-		(instances
-			(project "Power"
-				(path "/49d73ec7-4fe8-4ddd-940f-0e266350d39b"
-					(reference "D6")
-					(unit 1)
-				)
-			)
-			(project "project_babel"
-				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133/2bd3f121-3520-47bc-9877-57792cb0b461"
-					(reference "D6")
 					(unit 1)
 				)
 			)
