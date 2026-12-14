@@ -12,7 +12,7 @@ Designed in **KiCad 10**. Revision A (silkscreen "PROJECT BABEL rev A", 2026-11)
 |---|---|
 | Size | 71 × 71 mm, 4 M2 mounting holes |
 | Stackup | 4 layers, 1.6 mm, HASL lead-free: F.Cu / GND plane / +3V3 plane / B.Cu |
-| Power in | USB-C (5 V) or 1-cell LiPo; TP4056 charger (~250 mA), PTC fuse, power switch |
+| Power in | Carrier USB-C (J6) or the module's USB-C (diode-OR, D6/D7), or 1-cell LiPo; TP4056 charger (~250 mA), PTC fuse, power switch |
 | 3.3 V rail | TPS63802 buck-boost, runs the module and all peripherals |
 | Audio | 2× I2S MEMS mic breakouts (stereo, J2 left / J3 right), contact-mic codec header (J5) |
 | Sensors | BMI270 IMU (0x68), TMP112 temperature (0x48), RV-3028-C7 RTC with CR1220 backup (0x52) |
@@ -29,6 +29,7 @@ Hardware/
   Project Babel Footprint Library/                     custom footprints (module, ICs, OLED)
   Project Babel Symbol Library/                        custom symbols
   production/                                          JLCPCB upload files (generated)
+  3D/                                                  STEP model of the assembled board + top/bottom/iso renders
   JLCPCB_PARTS.md                                      what JLCPCB assembles vs. what you hand-solder
   project_babel_layout.pdf                             printable layer views with reference labels
   project_babel_firmware_pins.pdf                      pin map and setup notes for firmware
@@ -45,7 +46,7 @@ Upload the three files in `Hardware/production/`:
 PCB options: 4 layers, 1.6 mm, HASL lead-free, 1 oz outer copper, default stackup.
 
 Before paying, check the assembly preview: J6 (USB-C) sits on its pads, pin 1 of U2/U4/U5/U6
-matches the silkscreen dot, and LED/diode polarity on D2, D3, D5 is correct. U3–U6 and BT2 are
+matches the silkscreen dot, and LED/diode polarity on D2, D3, D5, D6, D7 is correct. U3–U6 and BT2 are
 Extended parts (extra fee each). See [`Hardware/JLCPCB_PARTS.md`](Hardware/JLCPCB_PARTS.md).
 
 ### Hand-soldered parts (not in the JLCPCB files)
@@ -93,8 +94,23 @@ won't keep time.
 |---|---|---|---|---|
 | J4 OLED | GND | 3V3 | SCL | SDA |
 | J7 I2C jumper | GND | 3V3 | SCL | SDA |
+| J1 module USB | NC | D− | D+ | GND |
 
-J8 spare GPIO (1x7, between the OLED and the module, pin 1 = square pad nearest the USB-C end):
+J1 pin 1 is deliberately left unconnected. On the module it is the 5 V rail, and wiring it to the
+carrier's USB 5 V would back-feed the carrier from the module's USB-C (and vice versa).
+
+The module's own 3.3 V regulator is held off (3V3_EN tied to GND through R30), so the carrier's
+TPS63802 is the only 3.3 V supply. Both USB-C ports can power the carrier: J6 through D6 and the
+module's USB-C (module pin 40, VBUS) through D7, diode-ORed onto the carrier's USB 5 V rail. So a
+single cable to the module's USB-C flashes the module, runs the board and charges the battery
+(power switch SW1 must be on for the 3.3 V rail). Plugging both ports in at once is safe; the
+diodes stop either port feeding the other. The cost is about 0.4 V of diode drop, so the USB rail
+sits around 4.6 V.
+
+Use the module's USB-C for flashing and the serial console. J6 carries the module's high-speed USB
+(via J1) for the firmware's own USB device, e.g. USB mass storage to a laptop.
+
+J8 spare GPIO (1x7, top edge next to J7, pin 1 = square pad on the left):
 
 | Pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|

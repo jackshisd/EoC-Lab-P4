@@ -20,7 +20,7 @@ The camera connector and microSD socket from that list are not on this board.
 | R15, R30 | 2 | 0R | 0402 | C17168 | UNI-ROYAL 0402WGF0000TCE |
 | R19, R20 | 2 | 1M 1% | 0402 | C26083 | UNI-ROYAL 0402WGF1004TCE |
 | R1 | 1 | 100R 1% | 0402 | C25076 | UNI-ROYAL 0402WGF1000TCE |
-| R25 | 1 | 150k 1% | 0402 | C25755 | UNI-ROYAL 0402WGF1503TCE |
+| R25 | 1 | 180k 1% | 0402 | C25760 | UNI-ROYAL 0402WGF1803TCE |
 | C14, C15 | 2 | 100nF 16V X7R | 0402 | C1525 | Samsung CL05B104KO5NNNC |
 | C16 | 1 | 10nF 50V X7R | 0402 | C15195 | Samsung CL05B103KB5NNNC |
 | C7, C10 | 2 | 10uF 6.3V X5R | 0402 | C15525 | Samsung CL05A106MQ5NUNC |
@@ -29,7 +29,7 @@ The camera connector and microSD socket from that list are not on this board.
 | C11, C12, C13 | 3 | 22uF 25V X5R | 0805 | C45783 | Samsung CL21A226MAQNNNE |
 | D2 (CHRG) | 1 | Red LED | 0603 | C2286 | KENTO KT-0603R |
 | D3 (STDBY) | 1 | Green LED | 0603 | C72043 | Everlight 19-217/GHC-YR1S2/3T |
-| D5 | 1 | SS14 40V 1A Schottky | SMA | C2480 | MDD SS14 |
+| D5, D6, D7 | 3 | SS14 40V 1A Schottky | SMA | C2480 | MDD SS14 |
 | Q1, Q2 | 2 | AO3401A P-MOSFET | SOT-23 | C15127 | AOS AO3401A |
 | Q4 | 1 | AO3400A N-MOSFET | SOT-23 | C20917 | AOS AO3400A |
 
@@ -69,13 +69,13 @@ When uploading the BOM/CPL to JLCPCB, leave these lines unselected.
 | J2, J3 sockets | 2 | 1x6 female pin header (socket), 2.54mm, 8.5mm tall | Hand-solder to the carrier. |
 | J4 | 1 | 0.91" SSD1306 128x32 I2C OLED | Pin order must be GND, VCC, SCL, SDA. |
 | J5 | 1 | JST GH 9-pin, side entry | DigiKey SM09B-GHS-TB (link in the previous revision's list) |
-| J1 | 1 | 1x4 1.27mm socket | Connects to the module's USB header |
+| J1 | 1 | 1x4 1.27mm socket | Connects to the module's USB header (data only; pin 1 / 5 V is not connected on the carrier) |
 | SW1 | 1 | Power switch, 3-pin 2.54mm footprint | **The footprint is a 1x03 2.54mm through-hole header, so the old SMD PCM12SMTR will not fit.** Use a 3-pin 2.54mm through-hole slide switch (e.g. SS12D00 style), or change the footprint. |
 | TP3 | 1 | 1-pin 2.54mm header | Optional test pin |
 | BT1 | 1 | JST PH 2-pin, side entry, through-hole (JST S2B-PH-K-S) | LCSC C173752 if ordering from LCSC |
 | SW2, SW3 | 2 | 6x6mm through-hole tact switch, 4.3mm (C&K PTS645SM43-2 LFS or any 6x6 THT switch with a 6.5 x 4.5mm pin grid) | Hand-solder. Footprint is KiCad SW_PUSH_6mm. |
 | J7 | 1 | 1x4 female pin header (socket), 2.54mm, vertical | Hand-solder. Extra I2C header for jumper wires: 1 GND, 2 3V3, 3 SCL, 4 SDA (same order as the OLED header J4). |
-| J8 | 1 | 1x7 female pin header (socket), 2.54mm, vertical | Hand-solder. Spare GPIO header for jumper wires: 1 GPIO52, 2 GPIO51, 3 GPIO31, 4 GPIO30, 5 GPIO29, 6 GPIO20, 7 GPIO21. Pin 1 is the square pad (left, nearest the USB-C end). |
+| J8 | 1 | 1x7 female pin header (socket), 2.54mm, vertical | Hand-solder. Spare GPIO header for jumper wires: 1 GPIO52, 2 GPIO51, 3 GPIO31, 4 GPIO30, 5 GPIO29, 6 GPIO20, 7 GPIO21. Pin 1 is the square pad (left, top edge next to J7). |
 | - | 1 | CR1220 coin cell | Not rechargeable |
 | - | 1 | 1-cell LiPo with protection circuit, JST PH 2.0 plug | Check the plug polarity: pin 1 = + |
 
