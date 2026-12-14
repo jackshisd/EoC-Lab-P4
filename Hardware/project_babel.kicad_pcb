@@ -769,14 +769,16 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q1"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0.3125 0.8 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "14a7dd70-95a7-4a9d-a630-ed2393ae1401")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "AO3401A"
@@ -2269,14 +2271,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R20"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 1.772653 -0.312566 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "0af38e61-a6fd-4b2b-b703-89db987740b3")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "1M"
@@ -3094,13 +3098,15 @@
 		(tags "test point SMD pad rectangle square")
 		(property "Reference" "TP9"
 			(at 0 0 0)
-			(layer "F.Fab")
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "31d3a88a-3262-4f7d-b552-2fd34e589b49")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "TestPoint"
@@ -3427,14 +3433,16 @@
 		(descr "JST PH series connector, S2B-PH-K (http://www.jst-mfg.com/product/pdf/eng/ePH.pdf)")
 		(tags "connector JST PH horizontal")
 		(property "Reference" "BT1"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 1 -2.2 90)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "619c6f92-bcae-4d35-a1d2-6a2d5072fb77")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "Battery_Cell"
@@ -5026,13 +5034,15 @@
 		(tags "LED")
 		(property "Reference" "D2"
 			(at 0 0 0)
-			(layer "F.Fab")
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "e9b9242d-9e5a-4cac-a685-c3797363a6ab")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "LED"
@@ -5381,14 +5391,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R27"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0.2 0 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "2b00a9a5-ea37-4da8-843b-08b0c86320a4")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "100k"
@@ -5527,14 +5539,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R14"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0.4 0 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "7e61edd4-5393-4369-8d78-f63755b95cf6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "10k"
@@ -6452,14 +6466,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R23"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0 -0.8 90)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "1a6b754f-4e30-4532-b49a-dcc3be5c6d40")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "100k"
@@ -7025,13 +7041,15 @@
 		(tags "power chip flatwire")
 		(property "Reference" "L1"
 			(at 0 0 0)
-			(layer "F.Fab")
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "ca0c9c23-a946-4d7d-bc22-4a448ff7f053")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "0.47uH DFE201612E"
@@ -9917,14 +9935,16 @@
 		(descr "Capacitor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C10"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0.809016 -0.587786 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "d98cc5d3-45a8-42fe-a59a-6169ada3ed01")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "10uF"
@@ -10669,13 +10689,15 @@
 		(tags "test point SMD pad rectangle square")
 		(property "Reference" "BATT1"
 			(at 0 0 0)
-			(layer "F.Fab")
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "3157b043-6eb0-4312-a98b-6ce5bed145ed")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "TestPoint"
@@ -11734,14 +11756,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R12"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0 -0.4 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "54a1479e-3042-4bc5-ab44-33e9ff6ec67c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "100k"
@@ -11880,14 +11904,16 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C6"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0 -0.4 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "2cd0edc1-e7e7-4b43-b49a-7a8d6271b52b")
 			(effects
 				(font
 					(size 0.8 0.8)
-					(thickness 0.12)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "10uF"
@@ -12026,14 +12052,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R18"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0 1 90)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "da629588-eaef-46c3-82b5-26eacc283d4f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "100k"
@@ -12485,14 +12513,16 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R25"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 0 0.4 90)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "a00bce70-cd5d-4d3b-aed9-ba907e7db268")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "150k"
@@ -13069,14 +13099,16 @@
 		(descr "SOIC, 8 Pin (http://www.allegromicro.com/~/media/Files/Datasheets/A4950-Datasheet.ashx#page=8)")
 		(tags "SOIC SO")
 		(property "Reference" "U3"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at 2 0 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "dc566fa3-8c0d-4861-8222-70caa6f953a8")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "TP4056-42-ESOP8"
@@ -15061,14 +15093,16 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "Q2"
-			(at 0 0 0)
-			(layer "F.Fab")
+			(at -0.7125 0 0)
+			(unlocked yes)
+			(layer "B.SilkS")
 			(uuid "af20aea4-82e3-4076-98fb-ca73ab0f6681")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
+				(justify mirror)
 			)
 		)
 		(property "Value" "AO3401A"
