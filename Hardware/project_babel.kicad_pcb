@@ -18295,7 +18295,7 @@
 	(segment
 		(start 128.55 104.5)
 		(end 129.05 105)
-		(width 0.2)
+		(width 0.5)
 		(layer "F.Cu")
 		(net "+3.3V")
 		(uuid "b78340fb-3b82-4ffb-81cf-537f8ecd968e")
