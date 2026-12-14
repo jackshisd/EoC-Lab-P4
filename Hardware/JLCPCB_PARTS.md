@@ -55,9 +55,11 @@ approve them as Extended, or leave them off the JLCPCB order and hand-solder the
 | U5 | 1 | BMI270 IMU | LGA-14 2.5x3 | C2836813 | Bosch. JLCPCB needs X-ray inspection for this part; hand-soldering an LGA is hard. |
 | U6 | 1 | TMP112AIDRLR temp sensor | SOT-563 | C28927 | TI |
 | BT2 | 1 | CR1220 holder | SMD | C238097 | Keystone 3000 |
-| BT1 | 1 | JST PH 2-pin, side entry | THT | C173752 | JST S2B-PH-K-S. Through-hole, so it's easy to hand-solder. |
 
-## 4. Bought separately (not JLCPCB assembly)
+## 4. Bought separately and hand-soldered (not JLCPCB assembly)
+
+Every through-hole part is hand-soldered and left off the JLCPCB order.
+When uploading the BOM/CPL to JLCPCB, leave these lines unselected.
 
 | Refs | Qty | Part | Source / notes |
 |---|---|---|---|
@@ -68,6 +70,7 @@ approve them as Extended, or leave them off the JLCPCB order and hand-solder the
 | J1 | 1 | 1x4 1.27mm socket | Connects to the module's USB header |
 | SW1 | 1 | Power switch, 3-pin 2.54mm footprint | **The footprint is a 1x03 2.54mm through-hole header, so the old SMD PCM12SMTR will not fit.** Use a 3-pin 2.54mm through-hole slide switch (e.g. SS12D00 style), or change the footprint. |
 | TP3 | 1 | 1-pin 2.54mm header | Optional test pin |
+| BT1 | 1 | JST PH 2-pin, side entry, through-hole (JST S2B-PH-K-S) | LCSC C173752 if ordering from LCSC |
 | SW2, SW3 | 2 | 6x6mm through-hole tact switch, 4.3mm (C&K PTS645SM43-2 LFS or any 6x6 THT switch with a 6.5 x 4.5mm pin grid) | Hand-solder. Footprint is KiCad SW_PUSH_6mm. |
 | - | 1 | CR1220 coin cell | Not rechargeable |
 | - | 1 | 1-cell LiPo with protection circuit, JST PH 2.0 plug | Check the plug polarity: pin 1 = + |
