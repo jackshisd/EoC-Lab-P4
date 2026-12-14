@@ -10,7 +10,7 @@ Designed in **KiCad 10**. Revision A (silkscreen "PROJECT BABEL rev A", 2026-11)
 
 | | |
 |---|---|
-| Size | 72 × 71 mm, 4 M2 mounting holes |
+| Size | 71 × 71 mm, 4 M2 mounting holes |
 | Stackup | 4 layers, 1.6 mm, HASL lead-free: F.Cu / GND plane / +3V3 plane / B.Cu |
 | Power in | USB-C (5 V) or 1-cell LiPo; TP4056 charger (~250 mA), PTC fuse, power switch |
 | 3.3 V rail | TPS63802 buck-boost, runs the module and all peripherals |
