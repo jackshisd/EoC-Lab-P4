@@ -7304,7 +7304,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0805_2012Metric"
+		(property "Footprint" "Inductor_SMD:L_Murata_DFE201610P"
 			(at 67.31 109.22 0)
 			(hide yes)
 			(show_name no)
