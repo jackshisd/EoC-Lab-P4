@@ -12194,7 +12194,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse"
+		(property "Value" "1.1A PTC"
 			(at 118.11 59.69 90)
 			(show_name no)
 			(do_not_autoplace no)

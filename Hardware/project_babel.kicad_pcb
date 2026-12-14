@@ -5802,7 +5802,7 @@
 				)
 			)
 		)
-		(property "Value" "Fuse"
+		(property "Value" "1.1A PTC"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "7036bcf3-598f-4826-87d4-c738bfb56542")
