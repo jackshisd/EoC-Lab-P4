@@ -50,7 +50,8 @@ Extended parts (extra fee each). See [`Hardware/JLCPCB_PARTS.md`](Hardware/JLCPC
 
 ### Hand-soldered parts (not in the JLCPCB files)
 
-ESP32-P4-WIFI6 module (U1), mic and sensor headers (J1–J5), I2C jumper header (J7), slide power
+ESP32-P4-WIFI6 module (U1) and the two mic breakouts (J2/J3), which plug into female socket headers
+(2× 1x20 and 2× 1x6, 2.54 mm) so they can be removed; other headers (J1, J4, J5), I2C jumper header (J7), slide power
 switch (SW1, 3-pin 2.54 mm THT), 6×6 mm THT buttons (SW2/SW3), battery connector (BT1), plus a
 CR1220 coin cell and the LiPo. Part numbers are in `JLCPCB_PARTS.md`.
 

@@ -63,8 +63,10 @@ When uploading the BOM/CPL to JLCPCB, leave these lines unselected.
 
 | Refs | Qty | Part | Source / notes |
 |---|---|---|---|
-| U1 | 1 | Waveshare ESP32-P4-WIFI6 module | Waveshare. Mounts on 2.54mm headers. |
-| J2, J3 | 2 | Adafruit 3421 I2S MEMS mic breakout | Adafruit. 1x6 2.54mm header. |
+| U1 | 1 | Waveshare ESP32-P4-WIFI6 module | Waveshare. Plugs into the U1 sockets below (removable). |
+| U1 sockets | 2 | 1x20 female pin header (socket), 2.54mm, 8.5mm tall | Hand-solder to the carrier; the module's male pins plug in. |
+| J2, J3 | 2 | Adafruit 3421 I2S MEMS mic breakout | Adafruit. Solder the included male header to each breakout; it plugs into the J2/J3 sockets below (removable). |
+| J2, J3 sockets | 2 | 1x6 female pin header (socket), 2.54mm, 8.5mm tall | Hand-solder to the carrier. |
 | J4 | 1 | 0.91" SSD1306 128x32 I2C OLED | Pin order must be GND, VCC, SCL, SDA. |
 | J5 | 1 | JST GH 9-pin, side entry | DigiKey SM09B-GHS-TB (link in the previous revision's list) |
 | J1 | 1 | 1x4 1.27mm socket | Connects to the module's USB header |

@@ -4427,7 +4427,7 @@
 				)
 			)
 		)
-		(property "Description" "Waveshare ESP32-P4-WIFI6 dev board on 2x20 2.54mm headers (fit 2x 1x20 female sockets, 8.5mm)"
+		(property "Description" "Waveshare ESP32-P4-WIFI6 dev board. Plugs into 2x 1x20 2.54mm female socket headers (8.5mm) soldered to the carrier. Hand-soldered."
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8105,7 +8105,7 @@
 				)
 			)
 		)
-		(property "Description" "Adafruit I2S MEMS mic breakout SPH0645LM4H (PID 3421). SEL=3V3 -> RIGHT channel."
+		(property "Description" "Adafruit I2S MEMS mic breakout SPH0645LM4H (PID 3421). SEL=3V3 -> RIGHT channel. Plugs into a 1x6 2.54mm female socket header soldered to the carrier."
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10395,7 +10395,7 @@
 				)
 			)
 		)
-		(property "Description" "Adafruit I2S MEMS mic breakout SPH0645LM4H (PID 3421). SEL=GND -> LEFT channel."
+		(property "Description" "Adafruit I2S MEMS mic breakout SPH0645LM4H (PID 3421). SEL=GND -> LEFT channel. Plugs into a 1x6 2.54mm female socket header soldered to the carrier."
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
