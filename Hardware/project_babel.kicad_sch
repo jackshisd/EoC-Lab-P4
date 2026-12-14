@@ -5014,7 +5014,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "NOTES\n1. CHARGE_TEMP (TP4056 TEMP) tied to GND = NTC check disabled (2-pin battery, no thermistor). I will later confirm with Wesley perhaps next meetingh (Jack what do you think?)\n2. Old main board had contact-mic J3 pins 7/8 = SCL/SDA (swapped vs. contact-mic board CDATA/CCLK). 7 = SDA, 8 = SCL."
+	(text "NOTES\n1. CHARGE_TEMP (TP4056 TEMP) tied to GND = NTC check disabled (2-pin battery, no thermistor). I will later confirm with Wesley perhaps next meetingh (Jack what do you think?)\n2. Old main board had contact-mic header pins 7/8 = SCL/SDA (swapped vs. contact-mic board CDATA/CCLK). On this board the contact-mic header is J5: 7 = SDA, 8 = SCL."
 		(exclude_from_sim no)
 		(at 40.64 226.06 0)
 		(effects
@@ -5025,7 +5025,7 @@
 		)
 		(uuid "58761384-271c-512a-b313-fed99a3cc94b")
 	)
-	(text "IMU + TEMPERATURE SENSOR (Pravar)\n- U5 BMI270 + U6 TMP112 share the I2C bus:\n   SDA = GPIO7 (U1 pin 17), SCL = GPIO8 (U1 pin 16).\n- NO I2C pull-ups added (as we discussed in the meeting):\n   the OLED module already has them.\n- BMI270: CSB = 3V3 (I2C mode), SDO = GND -> addr 0x68.\n   INT1 -> IMU_INT1 -> GPIO49 (U1 pin 10).\n   INT2, ASDx, ASCx, OCSB, OSDO = DNC (datasheet).\n   C14 = VDDIO 100nF, C15 = VDD 100nF.\n- TMP112: ADD0 = GND -> addr 0x48. C16 = 10nF (TI value).\n   ALERT (open-drain) -> TEMP_ALERT -> GPIO2 (U1 pin 15);\n   firmware must enable the GPIO2 internal pull-up.\n- I2C map: OLED 0x3C, ES8388 0x10, TMP112 0x48,\n   RV-3028 0x52, BMI270 0x68 -> no conflicts."
+	(text "IMU + TEMPERATURE SENSOR (Pravar)\n- U5 BMI270 + U6 TMP112 share the I2C bus:\n   SDA = GPIO7 (U1 pin 17), SCL = GPIO8 (U1 pin 16).\n- I2C pull-ups: R2/R3 4.7k to 3V3 on the carrier\n   (in parallel with the OLED module's own).\n- BMI270: CSB = 3V3 (I2C mode), SDO = GND -> addr 0x68.\n   INT1 -> IMU_INT1 -> GPIO5 (U1 pin 11).\n   INT2, ASDx, ASCx, OCSB, OSDO = DNC (datasheet).\n   C14 = VDDIO 100nF, C15 = VDD 100nF.\n- TMP112: ADD0 = GND -> addr 0x48. C16 = 10nF (TI value).\n   ALERT (open-drain) -> TEMP_ALERT -> GPIO23 (U1 pin 31);\n   firmware must enable the GPIO23 internal pull-up.\n- I2C map: OLED 0x3C, ES8388 0x10, TMP112 0x48,\n   RV-3028 0x52, BMI270 0x68 -> no conflicts."
 		(exclude_from_sim no)
 		(at 320.04 218.44 0)
 		(effects
