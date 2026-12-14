@@ -83,7 +83,7 @@
       ],
       "drc_exclusions": [
         [
-          "starved_thermal|126000000|111310000|04e439c0-2f7e-4bf7-9c9d-3d6ce8d0479a|fedc613d-fc86-409e-98f2-b94042c99e41",
+          "starved_thermal|126000000|111310000|04e439c0-2f7e-4bf7-9c9d-3d6ce8d0479a|fedc613d-fc86-409e-98f2-b94042c99e41|F.Cu",
           "R17 pad 1 is also tied to GND by a direct trace to U3 pin 1; one spoke is fine"
         ]
       ],
