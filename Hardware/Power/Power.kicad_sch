@@ -4992,6 +4992,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 223.266 146.304 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "671cceee-bae1-4c2a-8106-26ca32f43c1a")
 		)
@@ -5153,6 +5164,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 184.15 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C25905"
+			(at 183.896 51.816 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5663,6 +5685,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 87.63 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C132339"
+			(at 86.614 97.536 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6352,6 +6385,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C165948"
+			(at 199.39 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A12"
 			(uuid "6f1c30d0-05ce-47a0-97b6-cad91a571799")
 		)
@@ -6483,6 +6527,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 185.674 85.344 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b0c6afd5-cb2b-4925-b950-e6fc3e49f412")
 		)
@@ -6569,6 +6624,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 187.706 136.906 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ed183f19-7e1c-4b41-9187-45aae4dc4a3a")
 		)
@@ -6646,6 +6712,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 50.8 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C19702"
 			(at 50.8 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6852,7 +6929,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7071,6 +7148,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 83.82 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17168"
+			(at 84.836 47.244 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7337,6 +7425,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C668312"
+			(at 67.31 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c88723d0-6a6e-4c0a-97cd-5439dbfe1a2d")
 		)
@@ -7448,7 +7547,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7594,6 +7693,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C45783"
+			(at 123.19 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1997d1d9-8cfe-44f5-9033-83b421199849")
 		)
@@ -7704,7 +7814,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -7789,7 +7899,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8018,6 +8128,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 256.286 140.716 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "63503884-89c5-4bd9-a155-5185d019cf13")
 		)
@@ -8192,6 +8313,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C2480"
+			(at 192.405 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ff0aae5c-7418-4c55-aa19-2ce0ee4b66ec")
 		)
@@ -8304,7 +8436,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8653,6 +8785,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C26083"
+			(at 60.706 102.616 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2995f653-ccda-4142-a9c6-6cb16a0f5a4b")
 		)
@@ -8680,7 +8823,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -8825,6 +8968,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C45783"
+			(at 132.08 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a2a4fc11-ae75-4b65-aaa3-4bca11246db7")
 		)
@@ -8907,6 +9061,17 @@
 		)
 		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
 			(at 224.79 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C15127"
+			(at 219.71 135.255 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9004,6 +9169,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 230.886 128.524 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "74a4c82e-9011-4b81-8171-c66a73ab98af")
 		)
@@ -9090,6 +9266,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25755"
+			(at 187.706 149.606 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "56ba87c3-b76f-4658-986a-dcae1fc05824")
 		)
@@ -9166,6 +9353,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 97.79 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C25900"
+			(at 97.536 72.136 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9513,6 +9711,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25741"
+			(at 223.266 153.924 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "99fcb552-0903-4f7e-a581-4a0c7614beb3")
 		)
@@ -9694,6 +9903,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C72043"
+			(at 62.23 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b8dd36a1-8fad-4cc6-b165-08433fe27bbd")
 		)
@@ -9856,6 +10076,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 43.18 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C19702"
 			(at 43.18 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -10206,6 +10437,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C26083"
+			(at 108.204 102.616 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "b5383b65-e5de-4dcc-9c2b-f7304b016b01")
 		)
@@ -10284,6 +10526,17 @@
 		)
 		(property "Description" "1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)"
 			(at 84.328 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C16581"
+			(at 84.328 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10761,7 +11014,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -10896,6 +11149,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 100.33 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C25741"
+			(at 100.076 97.536 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11075,6 +11339,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25744"
+			(at 54.356 75.946 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "284f5b92-3a83-4845-8c1f-47cb533ec78f")
 		)
@@ -11158,6 +11433,17 @@
 		)
 		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 			(at 242.57 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C20917"
+			(at 237.49 135.255 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11255,6 +11541,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C25744"
+			(at 54.356 65.786 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "df8277fc-87da-4d71-a538-54948c430353")
 		)
@@ -11342,6 +11639,17 @@
 			)
 		)
 		(property "Sim.Pins" "1=K 2=A"
+			(at 62.23 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2286"
 			(at 62.23 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11463,7 +11771,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -11608,6 +11916,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C15525"
+			(at 77.47 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3612f85e-1e7f-4c99-a6d8-1f0acb767af7")
 		)
@@ -11685,6 +12004,17 @@
 		)
 		(property "Description" "2-A high-efficiency low-IQ buck-boost converter, 1.3-5.5V input, adjustable output, DLA VSON-HR-10"
 			(at 77.47 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C2845237"
+			(at 77.47 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11888,6 +12218,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C14663"
+			(at 233.68 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a5a2ae64-e328-4c7d-a6b4-136343d68368")
 		)
@@ -11965,6 +12306,17 @@
 		)
 		(property "Description" "Resistor, US symbol"
 			(at 184.15 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C25905"
+			(at 183.896 54.356 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12148,6 +12500,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C15127"
+			(at 179.705 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "63c03c31-d45d-426a-a559-4401fd177f44")
 		)
@@ -12228,6 +12591,17 @@
 		)
 		(property "Description" "Fuse"
 			(at 118.11 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C20801"
+			(at 118.11 65.278 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12493,6 +12867,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C15525"
+			(at 110.49 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9e0be5dd-d94e-43e9-9a01-eba0894187e2")
 		)
@@ -12579,6 +12964,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C11702"
+			(at 251.206 136.144 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "55427878-1d6c-4685-8404-d45ed46b1723")
 		)
@@ -12656,6 +13052,17 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 140.97 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C45783"
 			(at 140.97 96.52 0)
 			(hide yes)
 			(show_name no)
