@@ -9,22 +9,15 @@ P  NNAMEM0001 unconnected-(J6-SBU1-PadA8)
 P  NNAMEM0002 unconnected-(J6-SBU2-PadB8)                                       
 P  NNAMEM0003 unconnected-(U1-DM{slash}GPIO24-Pad19)                            
 P  NNAMEM0004 unconnected-(U1-DP{slash}GPIO25-Pad20)                            
-P  NNAMEM0005 unconnected-(U1-GPIO20-Pad35)                                     
-P  NNAMEM0006 unconnected-(U1-GPIO21-Pad34)                                     
-P  NNAMEM0007 unconnected-(U1-GPIO29-Pad6)                                      
-P  NNAMEM0008 unconnected-(U1-GPIO30-Pad5)                                      
-P  NNAMEM0009 unconnected-(U1-GPIO31-Pad4)                                      
-P  NNAMEM000A unconnected-(U1-GPIO51-Pad2)                                      
-P  NNAMEM000B unconnected-(U1-GPIO52-Pad1)                                      
-P  NNAMEM000C unconnected-(U1-RUN-Pad30)                                        
-P  NNAMEM000D unconnected-(U1-VBUS-Pad40)                                       
-P  NNAMEM000E unconnected-(U1-VSYS-Pad39)                                       
-P  NNAMEM000F unconnected-(U4-CLKOUT-Pad1)                                      
-P  NNAMEM000G unconnected-(U5-ASCX-Pad3)                                        
-P  NNAMEM000H unconnected-(U5-ASDX-Pad2)                                        
-P  NNAMEM000I unconnected-(U5-INT2-Pad9)                                        
-P  NNAMEM000J unconnected-(U5-OSCB-Pad10)                                       
-P  NNAMEM000K unconnected-(U5-OSDO-Pad11)                                       
+P  NNAMEM0005 unconnected-(U1-RUN-Pad30)                                        
+P  NNAMEM0006 unconnected-(U1-VBUS-Pad40)                                       
+P  NNAMEM0007 unconnected-(U1-VSYS-Pad39)                                       
+P  NNAMEM0008 unconnected-(U4-CLKOUT-Pad1)                                      
+P  NNAMEM0009 unconnected-(U5-ASCX-Pad3)                                        
+P  NNAMEM000A unconnected-(U5-ASDX-Pad2)                                        
+P  NNAMEM000B unconnected-(U5-INT2-Pad9)                                        
+P  NNAMEM000C unconnected-(U5-OSCB-Pad10)                                       
+P  NNAMEM000D unconnected-(U5-OSDO-Pad11)                                       
 317+3.3V            VIA        MD0118PA00X+052337Y-033438X0236Y0000R000 S3      
 317+3.3V            VIA        MD0118PA00X+056142Y-032972X0236Y0000R000 S3      
 317+3.3V            VIA        MD0118PA00X+054075Y-034429X0236Y0000R000 S3      
@@ -101,6 +94,20 @@ P  NNAMEM000K unconnected-(U5-OSDO-Pad11)
 317/CM_MCLK         U1    -29   D0394PA00X+052309Y-030114X0669Y0000R180 S0      
 327/CM_SCLK         J5    -2          A01X+060000Y-021673X0236Y0669R180 S2      
 317/CM_SCLK         U1    -25   D0394PA00X+056309Y-030114X0669Y0000R180 S0      
+317/GPIO20          J8    -6    D0394PA00X+046809Y-028858X0669Y0000R270 S0      
+317/GPIO20          U1    -35   D0394PA00X+046309Y-030114X0669Y0000R180 S0      
+317/GPIO21          J8    -7    D0394PA00X+047809Y-028858X0669Y0000R270 S0      
+317/GPIO21          U1    -34   D0394PA00X+047309Y-030114X0669Y0000R180 S0      
+317/GPIO29          J8    -5    D0394PA00X+045809Y-028858X0669Y0000R270 S0      
+317/GPIO29          U1    -6    D0394PA00X+046309Y-037114X0669Y0000R180 S0      
+317/GPIO30          J8    -4    D0394PA00X+044809Y-028858X0669Y0000R270 S0      
+317/GPIO30          U1    -5    D0394PA00X+045309Y-037114X0669Y0000R180 S0      
+317/GPIO31          J8    -3    D0394PA00X+043809Y-028858X0669Y0000R270 S0      
+317/GPIO31          U1    -4    D0394PA00X+044309Y-037114X0669Y0000R180 S0      
+317/GPIO51          J8    -2    D0394PA00X+042809Y-028858X0669Y0000R270 S0      
+317/GPIO51          U1    -2    D0394PA00X+042309Y-037114X0669Y0000R180 S0      
+317/GPIO52          J8    -1    D0394PA00X+041809Y-028858X0669Y0669R270 S0      
+317/GPIO52          U1    -1    D0394PA00X+041309Y-037114X0669Y0669R180 S0      
 317/I2C_SCL         VIA        MD0118PA00X+056890Y-022441X0236Y0000R000 S3      
 327/I2C_SCL         R3    -2          A01X+056335Y-036457X0213Y0252R180 S2      
 317/I2C_SCL         J7    -3    D0394PA00X+052665Y-021260X0669Y0000R270 S0      
@@ -194,6 +201,7 @@ P  NNAMEM000K unconnected-(U5-OSDO-Pad11)
 317GND              VIA        MD0118PA00X+055787Y-033724X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+056142Y-034094X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+041339Y-038386X0236Y0000R000 S3      
+317GND              VIA        MD0118PA00X+043228Y-034291X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+064252Y-035827X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+057441Y-032795X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+054921Y-026181X0236Y0000R000 S3      
@@ -206,6 +214,7 @@ P  NNAMEM000K unconnected-(U5-OSDO-Pad11)
 317GND              VIA        MD0118PA00X+039764Y-024409X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+052803Y-034114X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+047638Y-040551X0236Y0000R000 S3      
+317GND              VIA        MD0118PA00X+044350Y-031693X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+048819Y-024606X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+041339Y-041535X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+055984Y-026693X0236Y0000R000 S3      
@@ -240,7 +249,6 @@ P  NNAMEM000K unconnected-(U5-OSDO-Pad11)
 317GND              VIA        MD0157PA00X+051969Y-038189X0315Y0000R000 S3      
 317GND              VIA        MD0118PA00X+045866Y-028150X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+060000Y-029606X0236Y0000R000 S3      
-317GND              VIA        MD0118PA00X+044646Y-031303X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+055866Y-036693X0236Y0000R000 S3      
 317GND              VIA        MD0118PA00X+039764Y-030512X0236Y0000R000 S3      
 317GND              VIA        MD0157PA00X+043307Y-041339X0315Y0000R000 S3      
@@ -330,22 +338,15 @@ P  NNAMEM000K unconnected-(U5-OSDO-Pad11)
 327M0002            J6    -B8         A01X+042734Y-039272X0118Y0571R090 S2      
 317M0003            U1    -19   D0394PA00X+059309Y-037114X0669Y0000R180 S0      
 317M0004            U1    -20   D0394PA00X+060309Y-037114X0669Y0000R180 S0      
-317M0005            U1    -35   D0394PA00X+046309Y-030114X0669Y0000R180 S0      
-317M0006            U1    -34   D0394PA00X+047309Y-030114X0669Y0000R180 S0      
-317M0007            U1    -6    D0394PA00X+046309Y-037114X0669Y0000R180 S0      
-317M0008            U1    -5    D0394PA00X+045309Y-037114X0669Y0000R180 S0      
-317M0009            U1    -4    D0394PA00X+044309Y-037114X0669Y0000R180 S0      
-317M000A            U1    -2    D0394PA00X+042309Y-037114X0669Y0000R180 S0      
-317M000B            U1    -1    D0394PA00X+041309Y-037114X0669Y0669R180 S0      
-317M000C            U1    -30   D0394PA00X+051309Y-030114X0669Y0000R180 S0      
-317M000D            U1    -40   D0394PA00X+041309Y-030114X0669Y0000R180 S0      
-317M000E            U1    -39   D0394PA00X+042309Y-030114X0669Y0000R180 S0      
-327M000F            U4    -1          A01X+057874Y-039055X0315Y0197R090 S2      
-327M000G            U5    -3          A01X+053445Y-033204X0187Y0098R090 S2      
-327M000H            U5    -2          A01X+053642Y-033204X0187Y0098R090 S2      
-327M000I            U5    -9          A01X+053445Y-034119X0187Y0098R090 S2      
-327M000J            U5    -10         A01X+053642Y-034119X0187Y0098R090 S2      
-327M000K            U5    -11         A01X+053839Y-034119X0187Y0098R090 S2      
+317M0005            U1    -30   D0394PA00X+051309Y-030114X0669Y0000R180 S0      
+317M0006            U1    -40   D0394PA00X+041309Y-030114X0669Y0000R180 S0      
+317M0007            U1    -39   D0394PA00X+042309Y-030114X0669Y0000R180 S0      
+327M0008            U4    -1          A01X+057874Y-039055X0315Y0197R090 S2      
+327M0009            U5    -3          A01X+053445Y-033204X0187Y0098R090 S2      
+327M000A            U5    -2          A01X+053642Y-033204X0187Y0098R090 S2      
+327M000B            U5    -9          A01X+053445Y-034119X0187Y0098R090 S2      
+327M000C            U5    -10         A01X+053642Y-034119X0187Y0098R090 S2      
+327M000D            U5    -11         A01X+053839Y-034119X0187Y0098R090 S2      
 327N/C              J5    -MP         A01X+061220Y-020413X0394Y1063R180 S2      
 327N/C              J5    -MP         A01X+055827Y-020413X0394Y1063R180 S2      
 367N/C              H4         MD0866UA00X+040748Y-046260X0866Y0000R000 S0      

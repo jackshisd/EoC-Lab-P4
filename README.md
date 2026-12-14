@@ -17,7 +17,7 @@ Designed in **KiCad 10**. Revision A (silkscreen "PROJECT BABEL rev A", 2026-11)
 | Audio | 2× I2S MEMS mic breakouts (stereo, J2 left / J3 right), contact-mic codec header (J5) |
 | Sensors | BMI270 IMU (0x68), TMP112 temperature (0x48), RV-3028-C7 RTC with CR1220 backup (0x52) |
 | Display | 0.91" SSD1306 128×32 OLED on J4 (0x3C) |
-| I/O | 2 buttons (REC, PRIVACY), extra I2C jumper header (J7), USB data header to the module (J1) |
+| I/O | 2 buttons (REC, PRIVACY), extra I2C jumper header (J7), spare GPIO header (J8), USB data header to the module (J1) |
 | Antenna | Module antenna at the right edge, copper keepout on all layers |
 
 ## Repository layout
@@ -51,7 +51,7 @@ Extended parts (extra fee each). See [`Hardware/JLCPCB_PARTS.md`](Hardware/JLCPC
 ### Hand-soldered parts (not in the JLCPCB files)
 
 ESP32-P4-WIFI6 module (U1) and the two mic breakouts (J2/J3), which plug into female socket headers
-(2× 1x20 and 2× 1x6, 2.54 mm) so they can be removed; other headers (J1, J4, J5), I2C jumper header (J7), slide power
+(2× 1x20 and 2× 1x6, 2.54 mm) so they can be removed; other headers (J1, J4, J5), I2C jumper header (J7), spare GPIO header (J8, 1x7 female), slide power
 switch (SW1, 3-pin 2.54 mm THT), 6×6 mm THT buttons (SW2/SW3), battery connector (BT1), plus a
 CR1220 coin cell and the LiPo. Part numbers are in `JLCPCB_PARTS.md`.
 
@@ -82,7 +82,7 @@ Full details, including power-up sequences and sleep notes, are in
 | 46 / 48 / 47 | MIC BCLK / WS / DOUT | Stereo MEMS mics, I2S master |
 | 33 / 32 / 27 / 26 | CM SCLK / LRCK / ASDOUT / MCLK | Contact-mic codec on J5 |
 
-Free GPIOs: 20, 21, 29, 30, 31, 51, 52. GPIO24/25 are left for the module's own USB-Serial-JTAG.
+Spare GPIOs 52, 51, 31, 30, 29, 20, 21 are brought out on J8 (see below). GPIO24/25 are left for the module's own USB-Serial-JTAG.
 
 The RV-3028 ships with backup switchover **disabled**; enable it once in EEPROM or the coin cell
 won't keep time.
@@ -93,3 +93,11 @@ won't keep time.
 |---|---|---|---|---|
 | J4 OLED | GND | 3V3 | SCL | SDA |
 | J7 I2C jumper | GND | 3V3 | SCL | SDA |
+
+J8 spare GPIO (1x7, between the OLED and the module, pin 1 = square pad nearest the USB-C end):
+
+| Pin | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| GPIO | 52 (ADC) | 51 (ADC) | 31 | 30 | 29 | 20 (ADC) | 21 (ADC) |
+
+GND and 3V3 for anything wired to J8 are on J7 next to it.

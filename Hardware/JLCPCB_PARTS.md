@@ -75,6 +75,7 @@ When uploading the BOM/CPL to JLCPCB, leave these lines unselected.
 | BT1 | 1 | JST PH 2-pin, side entry, through-hole (JST S2B-PH-K-S) | LCSC C173752 if ordering from LCSC |
 | SW2, SW3 | 2 | 6x6mm through-hole tact switch, 4.3mm (C&K PTS645SM43-2 LFS or any 6x6 THT switch with a 6.5 x 4.5mm pin grid) | Hand-solder. Footprint is KiCad SW_PUSH_6mm. |
 | J7 | 1 | 1x4 female pin header (socket), 2.54mm, vertical | Hand-solder. Extra I2C header for jumper wires: 1 GND, 2 3V3, 3 SCL, 4 SDA (same order as the OLED header J4). |
+| J8 | 1 | 1x7 female pin header (socket), 2.54mm, vertical | Hand-solder. Spare GPIO header for jumper wires: 1 GPIO52, 2 GPIO51, 3 GPIO31, 4 GPIO30, 5 GPIO29, 6 GPIO20, 7 GPIO21. Pin 1 is the square pad (left, nearest the USB-C end). |
 | - | 1 | CR1220 coin cell | Not rechargeable |
 | - | 1 | 1-cell LiPo with protection circuit, JST PH 2.0 plug | Check the plug polarity: pin 1 = + |
 
