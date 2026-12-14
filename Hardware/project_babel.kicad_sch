@@ -4200,6 +4200,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "NOTES\n1. CHARGE_TEMP (TP4056 TEMP) tied to GND = NTC check disabled (2-pin battery, no thermistor). I will later confirm with Wesley perhaps next meetingh (Jack what do you think?)\n2. Old main board had contact-mic J3 pins 7/8 = SCL/SDA (swapped vs. contact-mic board CDATA/CCLK). 7 = SDA, 8 = SCL."
 		(exclude_from_sim no)
@@ -4258,12 +4373,18 @@
 		(color 0 0 0 0)
 		(uuid "c5b6e1ee-226e-4345-86b7-f280d91105a0")
 	)
+	(junction
+		(at 242.57 217.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f89339ad-0640-42ec-9979-b65057841eae")
+	)
 	(no_connect
 		(at 372.11 181.61)
 		(uuid "20934f4a-0ad4-49fe-8ead-ffcddabcd9ea")
 	)
 	(no_connect
-		(at 157.48 111.76)
+		(at 157.48 101.6)
 		(uuid "3f9772f0-3ae2-5faf-af48-14017731eeed")
 	)
 	(no_connect
@@ -4291,7 +4412,7 @@
 		(uuid "769e1a4f-b02a-4735-976d-0370fec23299")
 	)
 	(no_connect
-		(at 198.12 106.68)
+		(at 157.48 104.14)
 		(uuid "80523214-dd7c-4ad6-b072-6dcfdca9a412")
 	)
 	(no_connect
@@ -4402,7 +4523,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 119.38) (xy 200.66 128.27)
+			(xy 200.66 125.73) (xy 200.66 128.27)
 		)
 		(stroke
 			(width 0)
@@ -4469,6 +4590,16 @@
 			(type default)
 		)
 		(uuid "14637bdb-e21d-5719-ab9d-8ba086246f8d")
+	)
+	(wire
+		(pts
+			(xy 312.42 200.66) (xy 312.42 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14a68d5c-80cf-4d9b-a24d-ebbd966a86aa")
 	)
 	(wire
 		(pts
@@ -4589,6 +4720,16 @@
 			(type default)
 		)
 		(uuid "4131ec03-1c1e-5e60-9ce9-d875f0659ef6")
+	)
+	(wire
+		(pts
+			(xy 242.57 217.17) (xy 236.22 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4210ea0e-ed5d-430d-b280-627e1e76c30a")
 	)
 	(wire
 		(pts
@@ -4719,16 +4860,6 @@
 			(type default)
 		)
 		(uuid "66f05cdd-12be-52aa-9a0a-f1b96ed5ff53")
-	)
-	(wire
-		(pts
-			(xy 41.91 19.05) (xy 46.99 19.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fecea99-5963-565b-80d8-88cb9e60f3a8")
 	)
 	(wire
 		(pts
@@ -5112,7 +5243,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 104.14) (xy 154.94 104.14)
+			(xy 198.12 106.68) (xy 200.66 106.68)
 		)
 		(stroke
 			(width 0)
@@ -5122,7 +5253,7 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 101.6) (xy 154.94 101.6)
+			(xy 157.48 111.76) (xy 154.94 111.76)
 		)
 		(stroke
 			(width 0)
@@ -5230,7 +5361,7 @@
 		)
 		(uuid "0d6fdf8e-da9d-5508-b58f-230ad1a2f13d")
 	)
-	(label "CM_ASDOUT"
+	(label "CM_LRCK"
 		(at 154.94 116.84 180)
 		(effects
 			(font
@@ -5250,7 +5381,7 @@
 		)
 		(uuid "10b2b394-dde3-5121-a9b6-13c31852df76")
 	)
-	(label "MIC_DOUT"
+	(label "BTN_PRIV"
 		(at 154.94 106.68 180)
 		(effects
 			(font
@@ -5269,6 +5400,16 @@
 			(justify left bottom)
 		)
 		(uuid "12671c93-5b99-4e0e-9bd5-9cf1c1585ad8")
+	)
+	(label "RTC_INT"
+		(at 200.66 125.73 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "28ce23f9-95e9-49bf-99d6-8d2bbb6a4188")
 	)
 	(label "BTN_PRIV"
 		(at 87.63 137.16 180)
@@ -5290,16 +5431,6 @@
 		)
 		(uuid "2e3e21c6-0782-5a1e-b71f-939a7828741b")
 	)
-	(label "DEV_3V3_EN"
-		(at 154.94 91.44 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2f03ebc1-5896-5367-a257-9be59b166c25")
-	)
 	(label "TEMP_ALERT"
 		(at 288.29 248.92 0)
 		(effects
@@ -5310,7 +5441,7 @@
 		)
 		(uuid "2fb08123-cb21-4f51-ab05-54d04e9337df")
 	)
-	(label "RTC_INT"
+	(label "VBAT_SENSE"
 		(at 200.66 119.38 0)
 		(effects
 			(font
@@ -5320,7 +5451,7 @@
 		)
 		(uuid "36f022fd-7fc5-46f4-a66b-5afaa9c62c99")
 	)
-	(label "USB_DET"
+	(label "VBAT_SENSE_EN"
 		(at 200.66 96.52 0)
 		(effects
 			(font
@@ -5330,7 +5461,7 @@
 		)
 		(uuid "38c9f689-c6af-50a5-bb13-574813f7ed9f")
 	)
-	(label "VBAT_SENSE"
+	(label "TEMP_ALERT"
 		(at 154.94 109.22 180)
 		(effects
 			(font
@@ -5340,7 +5471,7 @@
 		)
 		(uuid "3e2afea1-98b2-5fd6-9dfb-394863f50678")
 	)
-	(label "BTN_REC"
+	(label "CM_SCLK"
 		(at 154.94 119.38 180)
 		(effects
 			(font
@@ -5360,7 +5491,7 @@
 		)
 		(uuid "53e0d67e-c9d1-5ca1-ba2c-ebe2796642a7")
 	)
-	(label "TEMP_ALERT"
+	(label "RTC_INT"
 		(at 200.66 91.44 0)
 		(effects
 			(font
@@ -5370,7 +5501,7 @@
 		)
 		(uuid "5538a94c-9513-4af7-a848-b62bfe894498")
 	)
-	(label "CM_LRCK"
+	(label "MIC_BCLK"
 		(at 154.94 121.92 180)
 		(effects
 			(font
@@ -5390,7 +5521,7 @@
 		)
 		(uuid "56680040-539b-5c70-aa92-33cdcca73c04")
 	)
-	(label "PG_3V3"
+	(label "IMU_INT1"
 		(at 200.66 99.06 0)
 		(effects
 			(font
@@ -5410,6 +5541,16 @@
 		)
 		(uuid "5f9d54c5-c8c8-47f7-92e8-e1284c364e61")
 	)
+	(label "RTC_VBAT"
+		(at 312.42 198.12 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6816d469-a7b9-439b-b8d4-e05d9d3a2edc")
+	)
 	(label "I2C_SCL"
 		(at 276.86 106.68 180)
 		(effects
@@ -5420,7 +5561,7 @@
 		)
 		(uuid "6ace5d23-f975-56f5-aee0-a39f8342af8c")
 	)
-	(label "IMU_INT1"
+	(label "PG_3V3"
 		(at 199.39 116.84 0)
 		(effects
 			(font
@@ -5450,7 +5591,7 @@
 		)
 		(uuid "7a3461e5-d12d-5611-9681-2825852319b4")
 	)
-	(label "CM_MCLK"
+	(label "CM_ASDOUT"
 		(at 154.94 114.3 180)
 		(effects
 			(font
@@ -5480,8 +5621,8 @@
 		)
 		(uuid "8033a5a4-0b6a-598d-8195-db783ada8255")
 	)
-	(label "MIC_BCLK"
-		(at 154.94 101.6 180)
+	(label "CM_MCLK"
+		(at 154.94 111.76 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5550,6 +5691,16 @@
 		)
 		(uuid "9b63ce03-5334-45cc-a0fd-cd4102f9cd76")
 	)
+	(label "RTC_VBAT"
+		(at 238.76 214.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a125443a-7f55-4229-9734-ad2b5235a9cb")
+	)
 	(label "I2C_SDA"
 		(at 281.94 204.47 0)
 		(effects
@@ -5580,7 +5731,7 @@
 		)
 		(uuid "a6408034-74c5-54d6-bebe-395c865b712d")
 	)
-	(label "VBAT_SENSE_EN"
+	(label "BTN_REC"
 		(at 200.66 93.98 0)
 		(effects
 			(font
@@ -5660,13 +5811,13 @@
 		)
 		(uuid "b9289d99-bace-5fbb-9570-d51a862a7828")
 	)
-	(label "MIC_WS"
-		(at 154.94 104.14 180)
+	(label "USB_DET"
+		(at 200.66 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "b97996c5-4cf2-5da2-b8a7-3ba0c48f6dc3")
 	)
@@ -5680,7 +5831,7 @@
 		)
 		(uuid "bf9baaf7-c5e1-563d-adc1-7e05c6f9637a")
 	)
-	(label "CM_SCLK"
+	(label "MIC_WS"
 		(at 154.94 127 180)
 		(effects
 			(font
@@ -5700,7 +5851,7 @@
 		)
 		(uuid "d35dfacc-aea8-5582-b7fb-6e4b08adeb84")
 	)
-	(label "BTN_PRIV"
+	(label "MIC_DOUT"
 		(at 154.94 124.46 180)
 		(effects
 			(font
@@ -6642,6 +6793,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R_US")
+		(at 151.13 91.44 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3588c4bb-40d7-4a5d-93ae-cca7190d1cb5")
+		(property "Reference" "R30"
+			(at 151.13 85.09 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 151.13 87.63 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 151.384 90.424 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 151.13 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9f7b8a52-7ba5-47a6-b277-d5e6617cfc9d")
+		)
+		(pin "1"
+			(uuid "1830072e-2b55-47b3-ad53-c0e609e2e224")
+		)
+		(instances
+			(project "project_babel"
+				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 274.32 142.24 270)
 		(unit 1)
@@ -7106,6 +7337,83 @@
 			(project "project_babel"
 				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 236.22 217.17 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5671141a-c653-4a11-acf7-f2aacebad33d")
+		(property "Reference" "#PWR0138"
+			(at 229.87 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3.3V"
+			(at 232.664 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 236.22 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 236.22 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 236.22 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1ac4c768-c077-40c6-9663-a239a81ef393")
+		)
+		(instances
+			(project "project_babel"
+				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
+					(reference "#PWR0138")
 					(unit 1)
 				)
 			)
@@ -8719,19 +9027,18 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+BATT")
-		(at 238.76 214.63 90)
+		(lib_id "power:GND")
+		(at 147.32 91.44 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "950d2934-a613-4f22-a0d0-65d0dcc01304")
-		(property "Reference" "#PWR01"
-			(at 242.57 214.63 0)
+		(uuid "919ac229-b8be-46a9-bd90-eaf1db8fc031")
+		(property "Reference" "#PWR0139"
+			(at 139.92 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8741,19 +9048,18 @@
 				)
 			)
 		)
-		(property "Value" "+BATT"
-			(at 234.95 214.6299 90)
+		(property "Value" "GND"
+			(at 146.05 87.884 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 238.76 214.63 0)
+			(at 147.32 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8763,8 +9069,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 238.76 214.63 0)
+		(property "Datasheet" "~"
+			(at 147.32 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8774,8 +9080,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+BATT\""
-			(at 238.76 214.63 0)
+		(property "Description" ""
+			(at 147.32 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8786,12 +9092,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "87903158-53ec-4132-aade-0500db79ae73")
+			(uuid "fd927510-43b2-4ed4-82bd-e2c6c2a123db")
 		)
 		(instances
 			(project "project_babel"
 				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
-					(reference "#PWR01")
+					(reference "#PWR0139")
 					(unit 1)
 				)
 			)
@@ -10112,83 +10418,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 46.99 19.05 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c5beb18f-8dcd-5a91-91a1-71d8f3f87c69")
-		(property "Reference" "#PWR0104"
-			(at 54.39 19.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 52.39 19.05 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 46.99 19.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 46.99 19.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 46.99 19.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1f84ee4-ab8a-5260-ab1e-ca08c8bc66f6")
-		)
-		(instances
-			(project "project_babel"
-				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
-					(reference "#PWR0104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_US")
 		(at 219.71 97.79 180)
 		(unit 1)
@@ -10265,6 +10494,83 @@
 			(project "project_babel"
 				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
 					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 246.38 214.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d7c77879-86a3-4beb-8b10-e1250de7a4d6")
+		(property "Reference" "#FLG05"
+			(at 246.38 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 246.38 211.074 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 246.38 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 246.38 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 246.38 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b76ad5c-d4f5-4373-a0a9-850a512ad00c")
+		)
+		(instances
+			(project "project_babel"
+				(path "/c7a9f223-cd5d-4f96-8bd5-5fc78ebd4133"
+					(reference "#FLG05")
 					(unit 1)
 				)
 			)
@@ -11245,16 +11551,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
-			)
-		)
-		(pin "CHARGE_TEMP" input
-			(at 41.91 19.05 0)
-			(uuid "41ddfd82-adc8-4234-b6f5-ea13153777e0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 		(pin "USB_DET" bidirectional
