@@ -50,7 +50,7 @@ The camera connector and microSD socket from that list are not on this board.
 |---|---|---|---|---|---|
 | U3 | 1 | TP4056 LiPo charger | ESOP-8 | C16581 | **Assembled.** TOPPOWER TP4056-42-ESOP8. No Basic TP4056 exists. |
 | U4 | 1 | RV-3028-C7 RTC | 3.2x1.5 | C3019759 | **Assembled.** Micro Crystal RV-3028-C7 32.768kHz 1ppm TA QC |
-| U6 | 1 | TMP112AIDRLR temp sensor | SOT-563 | C28927 | **Assembled.** TI. Needs a 180° rotation fix (see section 6). |
+| U6 | 1 | TMP112AIDRLR temp sensor | SOT-563 | C28927 | **Not placed** (unticked in the JLCPCB BOM to stay under budget; it is a redundant safety sensor and sits by the module, not the battery). Pads stay; hand-solder later with hot air if wanted. Any TMP112A/N SOT-563 (DRL) fits, e.g. TMP112NAIDRLR. If JLCPCB places it on a later order, keep the 180° rotation fix (section 6). |
 | U5 | 1 | BMI270 IMU | LGA-14 2.5x3 | C2836813 | **Not placed.** JLCPCB only places it with Standard PCBA (+$25 setup, edge rails). Use the SparkFun breakout on J7 instead (section 4), or hot-air it onto a spare board later. |
 | BT2 | 1 | CR1220 holder | SMD | C238097 | **Not placed.** Hand-soldered to save the Extended fee (section 4). |
 
@@ -121,7 +121,7 @@ the contact mic board's pin 9.
 - Two placement corrections are built into `positions.csv` through footprint fields the Fabrication Toolkit reads:
   - U6 (TMP112): `FT Rotation Offset` = 180. JLCPCB's model is 180° from the custom footprint.
   - J6 (USB-C): `FT Position Offset` = 0,1.6. JLCPCB's model sat 1.6mm toward the board edge.
-- In the placement preview, check U4 (pin-1 dot top-right) and U6 (pin-1 dot bottom-left, next to the silkscreen dot), and that J6's pins sit on their pads.
+- In the placement preview, check U4 (pin-1 dot top-right), U6 if placed (pin-1 dot bottom-left, next to the silkscreen dot), J5 (pin 1 on the right, opening facing the top edge), and that J6's pins sit on their pads.
 
 Part numbers and Basic/Extended status were checked against LCSC/JLCPCB in December 2026.
 Stock and part class can change, so re-check in the JLCPCB BOM tool when ordering.

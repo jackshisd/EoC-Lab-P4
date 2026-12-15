@@ -15,7 +15,7 @@ Designed in **KiCad 10**. Revision A (silkscreen "PROJECT BABEL rev A", 2026-11)
 | Power in | Carrier USB-C (J6) or the module's USB-C (diode-OR, D6/D7), or 1-cell LiPo; TP4056 charger (~250 mA), PTC fuse, power switch |
 | 3.3 V rail | TPS63802 buck-boost, runs the module and all peripherals |
 | Audio | 2× I2S MEMS mic breakouts (stereo, J2 left / J3 right), contact-mic codec header (J5) |
-| Sensors | BMI270 IMU (0x68), TMP112 temperature (0x48), RV-3028-C7 RTC with CR1220 backup (0x52) |
+| Sensors | BMI270 IMU (0x68), TMP112 temperature (0x48, **not placed in rev A**), RV-3028-C7 RTC with CR1220 backup (0x52) |
 | Display | 0.91" SSD1306 128×32 OLED on J4 (0x3C) |
 | I/O | 2 buttons (REC, PRIVACY), extra I2C jumper header (J7), spare GPIO header (J8), USB data header to the module (J1) |
 | Antenna | Module antenna at the right edge, copper keepout on all layers |
@@ -41,18 +41,19 @@ Upload the three files in `Hardware/production/`:
 
 1. **PCB:** `Project_Babel_-_ESP32-P4-WIFI6_carrier_main_board_A.zip` (Gerbers + drill)
 2. **BOM:** `bom.csv` — every line has an LCSC part number
-3. **Placement:** `positions.csv` — 50 SMD parts, top side only
+3. **Placement:** `positions.csv` — 53 SMD parts, top side only
 
 PCB options: 4 layers, 1.6 mm, HASL lead-free, 1 oz outer copper, default stackup.
 
-Before paying, check the assembly preview: J6 (USB-C) sits on its pads, pin 1 of U2/U4/U5/U6
-matches the silkscreen dot, and LED/diode polarity on D2, D3, D5, D6, D7 is correct. U3–U6 and BT2 are
-Extended parts (extra fee each). See [`Hardware/JLCPCB_PARTS.md`](Hardware/JLCPCB_PARTS.md).
+Before paying, check the assembly preview: J6 (USB-C) sits on its pads, pin 1 of U2/U4 matches
+the silkscreen dot, J5 has pin 1 on the right, and LED/diode polarity on D2, D3, D5, D6, D7 is correct.
+In the rev A order U5 (BMI270), U6 (TMP112) and BT2 were left unplaced to stay in budget; U3, U4, J5 and
+the other Extended parts were assembled. See [`Hardware/JLCPCB_PARTS.md`](Hardware/JLCPCB_PARTS.md).
 
 ### Hand-soldered parts (not in the JLCPCB files)
 
 ESP32-P4-WIFI6 module (U1) and the two mic breakouts (J2/J3), which plug into female socket headers
-(2× 1x20 and 2× 1x6, 2.54 mm) so they can be removed; other headers (J1, J4, J5), I2C jumper header (J7), spare GPIO header (J8, 1x7 female), slide power
+(2× 1x20 and 2× 1x6, 2.54 mm) so they can be removed; other headers (J1, J4), I2C jumper header (J7), spare GPIO header (J8, 1x7 female), slide power
 switch (SW1, 3-pin 2.54 mm THT), 6×6 mm THT buttons (SW2/SW3), battery connector (BT1), plus a
 CR1220 coin cell and the LiPo. Part numbers are in `JLCPCB_PARTS.md`.
 
@@ -75,7 +76,7 @@ Full details, including power-up sequences and sleep notes, are in
 | 3 | BTN_REC | Button to GND, **enable internal pull-up**, deep-sleep wake |
 | 22 | BTN_PRIV | Button to GND, **enable internal pull-up** |
 | 5 | IMU_INT1 | BMI270 interrupt, deep-sleep wake |
-| 23 | TEMP_ALERT | TMP112, open-drain, **enable internal pull-up** |
+| 23 | TEMP_ALERT | TMP112, open-drain, **enable internal pull-up** (U6 not placed in rev A: nothing drives it) |
 | 4 | VBAT_SENSE_EN | HIGH only while measuring the battery |
 | 50 | VBAT_SENSE | ADC, V<sub>BAT</sub> = 2 × V<sub>ADC</sub> |
 | 28 | USB_DET | HIGH when USB-C power is present |
