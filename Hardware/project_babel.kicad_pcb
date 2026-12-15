@@ -2366,6 +2366,17 @@
 				)
 			)
 		)
+		(property "LCSC Part #" "C265420"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f762b85-a7c9-4915-a0ba-22dd1b02f965")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
 		(path "/8b153dad-1ab4-5bac-8c44-e09006ed6efe")
 		(sheetname "/")
@@ -2376,7 +2387,7 @@
 				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9")
 			)
 		)
-		(attr smd exclude_from_pos_files exclude_from_bom)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 7.36 -0.26)

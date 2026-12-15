@@ -10125,7 +10125,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -10186,6 +10186,17 @@
 			)
 		)
 		(property "MPN" "JST SM09B-GHS-TB(LF)(SN)"
+			(at 284.48 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C265420"
 			(at 284.48 147.32 0)
 			(hide yes)
 			(show_name no)

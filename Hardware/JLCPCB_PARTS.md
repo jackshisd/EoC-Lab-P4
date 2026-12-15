@@ -42,6 +42,7 @@ The camera connector and microSD socket from that list are not on this board.
 | F1 | 1 | 1.1A hold / 2.2A trip PTC | 1206 | C20801 | RUILON SMD1206P110TF | Same fuse as the last revision |
 | J6 | 1 | USB-C 16P | SMD | C165948 | HRO TYPE-C-31-M-12 | Same as the last revision |
 | R16 | 1 | 560k 1% | 0402 | C132339 | UNI-ROYAL 0402WGF5603TCE | |
+| J5 | 1 | JST GH 9-pin, side entry | SMD | C265420 | JST SM09B-GHS-TB(LF)(SN) | Contact-mic connector. Same part as the contact mic board J1. Check in the JLCPCB preview that the opening faces the board edge. |
 
 ## 3. Other Extended parts: decision made for the rev A order
 
@@ -69,7 +70,6 @@ The MPNs are examples: any part with the same pitch, pin count and height fits.
 | J7 | 1 | 1x4 female header, 2.54mm, vertical | Sullins PPTC041LFBN-RC | I2C header: 1 GND, 2 3V3, 3 SCL, 4 SDA (same order as J4). The BMI270 breakout connects here. |
 | J8 | 1 | 1x7 female header, 2.54mm, vertical | Sullins PPTC071LFBN-RC | Spare GPIO: 1 GPIO52, 2 GPIO51, 3 GPIO31, 4 GPIO30, 5 GPIO29, 6 GPIO20, 7 GPIO21. Pin 1 is the square pad (left, top edge next to J7). |
 | J1 | 1 | 4-pin Molex PicoBlade (MX1.25) vertical THT header | Molex 53047-0410 | Footprint is 1.27mm pitch; 1.25mm PicoBlade fits. Cable to the module's USB header (see Cables). |
-| J5 | 1 | JST GH 9-pin, side entry, SMD | JST SM09B-GHS-TB(LF)(SN) (LCSC C265420) | Contact-mic connector. |
 | BT1 | 1 | JST PH 2-pin, side entry, THT | JST S2B-PH-K-S (LCSC C173752) | LiPo connector. |
 | SW1 | 1 | Slide switch, 3 pins at 2.54mm, THT | C&K OS102011MA1QN1, or any SS12D00-style | **The footprint is a 1x03 2.54mm through-hole header; the old SMD PCM12SMTR will not fit.** |
 | SW2, SW3 | 2 | 6x6mm through-hole tact switch, 4.3mm | C&K PTS645SM43-2 LFS (or any 6x6 THT switch on a 6.5 x 4.5mm grid) | Footprint is KiCad SW_PUSH_6mm. |
