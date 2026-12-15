@@ -9305,6 +9305,18 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfbb70bc-a4f6-41e4-a616-26a1ba54ccce")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/57cd9938-7625-41da-a907-8f112c4ebdd3")
 		(sheetname "/")
 		(sheetfile "project_babel.kicad_sch")
@@ -15497,6 +15509,18 @@
 			(effects
 				(font
 					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "FT Position Offset" "0,1.6"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4ce3262-bb82-42a3-a791-f064d5f4842a")
+			(effects
+				(font
+					(size 1.27 1.27)
 					(thickness 0.15)
 				)
 			)

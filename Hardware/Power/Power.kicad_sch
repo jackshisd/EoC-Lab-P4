@@ -6470,6 +6470,17 @@
 				(justify right)
 			)
 		)
+		(property "FT Position Offset" "0,1.6"
+			(at 199.39 67.056 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "USB_C_Receptacle_USB2.0_16P"
 			(at 185.42 64.262 0)
 			(show_name no)

@@ -8669,6 +8669,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 265.43 254 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Value" "TMP112AIDRLR"
 			(at 265.43 238.76 0)
 			(show_name no)
