@@ -9363,7 +9363,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "200k"
 			(at 190.246 151.384 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9406,7 +9406,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25760"
+		(property "LCSC Part #" "C25764"
 			(at 187.706 149.606 90)
 			(hide yes)
 			(show_name no)

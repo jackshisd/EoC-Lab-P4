@@ -13551,7 +13551,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "200k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(uuid "bb61553c-4514-4c3a-9268-b5c229d79c6f")
@@ -13584,7 +13584,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25760"
+		(property "LCSC Part #" "C25764"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
